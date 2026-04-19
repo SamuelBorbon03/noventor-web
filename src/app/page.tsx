@@ -34,22 +34,14 @@ export default function HomePage() {
             </Reveal>
             <Reveal delay={320} className="mt-10 h-px w-28 bg-gold-gradient" />
 
-            {/* Promesas al lead — ancladas al fondo en lg+ para emparejar con form */}
+            {/* Promesa al lead — anclada al fondo en lg+ para emparejar con form */}
             <Reveal delay={420} className="mt-12 lg:mt-auto lg:pt-14">
-              <div className="text-caption uppercase tracking-[0.22em] text-gold mb-3">
-                {landing.heroPromesas.eyebrow}
+              <div className="text-caption uppercase tracking-[0.22em] text-gold mb-4">
+                {landing.heroPromesa.eyebrow}
               </div>
-              <h3 className="text-h3 text-ivory font-bold mb-5">
-                {landing.heroPromesas.headline}
-              </h3>
-              <ul className="space-y-3 max-w-[460px]">
-                {landing.heroPromesas.items.map((item, i) => (
-                  <li key={i} className="flex gap-3 text-body text-ivory/80 leading-relaxed">
-                    <span aria-hidden="true" className="text-gold mt-[2px] shrink-0">—</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+              <p className="font-serif italic text-h2 text-ivory leading-tight max-w-[560px] border-l-2 border-gold pl-6">
+                {landing.heroPromesa.body}
+              </p>
             </Reveal>
           </div>
 
