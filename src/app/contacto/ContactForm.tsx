@@ -48,6 +48,10 @@ export function ContactForm() {
       >
         {contacto.form.submit}
       </button>
+
+      <p className="mt-3 text-caption text-ivory/45 leading-relaxed">
+        {contacto.form.support}
+      </p>
     </form>
   );
 }

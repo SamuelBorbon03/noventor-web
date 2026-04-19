@@ -3,7 +3,6 @@ import { PageHero } from "@/components/ui/PageHero";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { Badge } from "@/components/ui/Badge";
 import { Reveal } from "@/components/ui/Reveal";
-import { Provisional } from "@/components/ui/Provisional";
 import { contacto } from "@/content/contacto";
 import { ContactForm } from "./ContactForm";
 
@@ -27,19 +26,13 @@ export default function ContactoPage() {
           {/* Columna izq: contexto */}
           <div>
             <Reveal>
-              <div className="flex items-center gap-3 flex-wrap">
-                <Badge tone="gold">{contacto.form.eyebrow}</Badge>
-                <Provisional>Form provisional</Provisional>
-              </div>
+              <Badge tone="gold">{contacto.form.eyebrow}</Badge>
             </Reveal>
             <Reveal delay={80}>
               <h2 className="mt-6 text-h1 text-ivory font-bold max-w-[480px]">{contacto.form.headline}</h2>
             </Reveal>
             <Reveal delay={160}>
               <p className="mt-5 text-body-l text-ivory/75 max-w-[460px]">{contacto.form.helper}</p>
-            </Reveal>
-            <Reveal delay={240} className="mt-8 max-w-[460px]">
-              <p className="text-small text-ivory/55 italic leading-relaxed">{contacto.form.support}</p>
             </Reveal>
           </div>
 

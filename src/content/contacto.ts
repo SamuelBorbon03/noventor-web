@@ -21,14 +21,14 @@ export const contacto = {
   form: {
     eyebrow: "Conversación",
     headline: "Cuéntanos qué pasa.",
-    helper: "Tres campos. Una respuesta directa. Sin formularios de 20 campos.",
+    helper: "Tres campos y una conversación real.",
     fields: [
       { name: "nombre",  label: "Nombre",  placeholder: "Tu nombre",  type: "text",     required: true },
       { name: "email",   label: "Email",   placeholder: "tu@email.com", type: "email",  required: true },
       { name: "mensaje", label: "Mensaje", placeholder: "Cuál es la problemática que buscas resolver", type: "textarea", required: true },
     ],
-    submit: "Enviar",
-    support: "Sin compromiso. Sin formularios de 20 campos. Una conversación real sobre un problema real.",
+    submit: "Enviar mensaje",
+    support: "Respondemos en menos de 48h.",
   },
 
   // — Canales alternativos (de 02-copy/08-cta.md)
