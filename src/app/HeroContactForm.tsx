@@ -43,8 +43,7 @@ function FieldLabel({ htmlFor, children, optional = false }: {
  * defina destino de los leads.
  */
 export function HeroContactForm() {
-  const { eyebrow, headline, helper, submit, microcopy, sizeOptions } =
-    landing.heroForm;
+  const { eyebrow, headline, helper, submit, microcopy } = landing.heroForm;
 
   return (
     <form
@@ -138,53 +137,6 @@ export function HeroContactForm() {
           />
         </div>
 
-        <div>
-          <FieldLabel htmlFor="hf-tamano">
-            Tamaño aproximado de la organización
-          </FieldLabel>
-          <select
-            id="hf-tamano"
-            name="tamano"
-            required
-            defaultValue=""
-            className={inputClasses}
-          >
-            <option value="" disabled>
-              Selecciona el tamaño
-            </option>
-            {sizeOptions.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div>
-          <FieldLabel htmlFor="hf-mensaje">Cuéntanos qué pasa</FieldLabel>
-          <textarea
-            id="hf-mensaje"
-            name="mensaje"
-            required
-            rows={5}
-            placeholder="Describe brevemente la problemática — qué falla, qué has intentado, qué resultado buscas."
-            className={`${inputClasses} resize-y leading-relaxed`}
-          />
-        </div>
-
-        <div>
-          <FieldLabel htmlFor="hf-documento" optional>Adjuntar documento</FieldLabel>
-          <input
-            id="hf-documento"
-            name="documento"
-            type="file"
-            accept=".pdf,.doc,.docx,.txt,.md,.rtf"
-            className="block w-full text-small text-ivory/70 file:mr-3 file:py-2 file:px-4 file:rounded-md file:border-0 file:bg-gold/15 file:text-gold file:font-medium file:text-caption file:uppercase file:tracking-[0.16em] file:cursor-pointer hover:file:bg-gold/25 cursor-pointer"
-          />
-          <p className="mt-1.5 text-caption text-ivory/40 leading-relaxed">
-            Si ya tienes un brief, RFP o diagnóstico previo · PDF, DOC, TXT.
-          </p>
-        </div>
       </div>
 
       <button

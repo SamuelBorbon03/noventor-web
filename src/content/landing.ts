@@ -28,23 +28,17 @@ export const landing = {
   },
 
   // — Form de contacto B2B (en el hero, lado derecho)
-  // Diseño: 7 campos esenciales + adjunto opcional, optimizado para leads
-  // empresariales cualificados. Versión "lite" (3 campos) vive en /contacto.
+  // Versión "lead capture" — solo identidad. Tres campos editoriales
+  // (tamaño organización, mensaje libre y adjunto) están guardados en
+  // memoria para discutir con el socio antes de reactivarlos.
   heroForm: {
     eyebrow: "Inicia una conversación",
-    headline: "Cuéntanos qué problema necesitas resolver.",
+    headline: "Déjanos tus datos y conversemos.",
     helper:
       "Respondemos en menos de 48h con preguntas concretas. No con una plantilla.",
     submit: "Iniciar conversación",
     microcopy:
       "Tu información solo se usa para esta conversación. Nada de marketing automatizado.",
-    sizeOptions: [
-      { value: "<20",      label: "Menos de 20 personas" },
-      { value: "20-100",   label: "20 a 100 personas" },
-      { value: "100-500",  label: "100 a 500 personas" },
-      { value: "500-2000", label: "500 a 2.000 personas" },
-      { value: "+2000",    label: "Más de 2.000 personas" },
-    ],
   },
 
   // — Manifiesto (de 02-copy/02-problema.md + 02-copy/03-enfoque.md)
