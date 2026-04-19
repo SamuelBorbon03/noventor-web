@@ -78,42 +78,42 @@ export const landing = {
       {
         n: "01",
         title: "Observar",
-        brief: "Analizamos el sector. Identificamos fricciones reales.",
+        brief: "Buscamos la fricción real.",
         body:
           "Analizamos el sector. Identificamos patrones, fricciones, puntos de quiebre. Buscamos problemáticas reales, no oportunidades de negocio.",
       },
       {
         n: "02",
         title: "Investigar",
-        brief: "Profundizamos en el problema. No avanzamos sin comprender.",
+        brief: "Comprender antes de actuar.",
         body:
           "Profundizamos en la problemática. Contexto, variables, restricciones, intentos previos. No avanzamos hasta comprender.",
       },
       {
         n: "03",
         title: "Diagnosticar",
-        brief: "Separamos síntomas de causas con precisión.",
+        brief: "Causa, no síntoma.",
         body:
           "Separamos síntomas de causas. Definimos con precisión qué necesita cambiar y por qué. El diagnóstico determina todo lo que sigue.",
       },
       {
         n: "04",
         title: "Diseñar",
-        brief: "Creamos la solución adaptada al contexto real.",
+        brief: "Adaptado al problema, no a la moda.",
         body:
           "Creamos la solución. Estratégica cuando el problema es de enfoque. Tecnológica cuando requiere escala. Siempre adaptada al contexto real.",
       },
       {
         n: "05",
         title: "Ejecutar",
-        brief: "Construimos. Implementamos. Entregamos funcionando.",
+        brief: "Donde otros paran, empezamos.",
         body:
           "Construimos. Implementamos. No entregamos un plan — entregamos una solución funcionando. Donde la mayoría falla, Noventor empieza lo importante.",
       },
       {
         n: "06",
         title: "Verificar",
-        brief: "Medimos impacto. No declaramos victoria sin verificarlo.",
+        brief: "Sin medición, no hay impacto.",
         body:
           "¿El problema se resolvió? ¿El impacto es medible? Si la respuesta es no, el ciclo continúa. No declaramos victoria hasta que el progreso sea verificable.",
       },
