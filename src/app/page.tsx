@@ -16,9 +16,9 @@ export default function HomePage() {
     <>
       {/* ═══════════════════════ 01 · HERO ═══════════════════════ */}
       <SectionWrapper id="hero" tone="dark" spacing="xl">
-        <div className="grid lg:grid-cols-[1fr_460px] gap-12 xl:gap-16 items-start">
-          {/* Izquierda · copy del hero */}
-          <div className="max-w-[680px]">
+        <div className="grid lg:grid-cols-[1fr_460px] gap-12 xl:gap-16 lg:items-stretch">
+          {/* Izquierda · copy + promesas (ancladas al fondo para simetría) */}
+          <div className="max-w-[680px] flex flex-col">
             <Reveal>
               <Badge tone="gold" className="mb-8">{landing.hero.eyebrow}</Badge>
             </Reveal>
@@ -33,6 +33,24 @@ export default function HomePage() {
               <Button href={landing.hero.ctaSecondary.href} variant="secondary">{landing.hero.ctaSecondary.label}</Button>
             </Reveal>
             <Reveal delay={320} className="mt-10 h-px w-28 bg-gold-gradient" />
+
+            {/* Promesas al lead — ancladas al fondo en lg+ para emparejar con form */}
+            <Reveal delay={420} className="mt-12 lg:mt-auto lg:pt-14">
+              <div className="text-caption uppercase tracking-[0.22em] text-gold mb-3">
+                {landing.heroPromesas.eyebrow}
+              </div>
+              <h3 className="text-h3 text-ivory font-bold mb-5">
+                {landing.heroPromesas.headline}
+              </h3>
+              <ul className="space-y-3 max-w-[460px]">
+                {landing.heroPromesas.items.map((item, i) => (
+                  <li key={i} className="flex gap-3 text-body text-ivory/80 leading-relaxed">
+                    <span aria-hidden="true" className="text-gold mt-[2px] shrink-0">—</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
           </div>
 
           {/* Derecha · form B2B */}

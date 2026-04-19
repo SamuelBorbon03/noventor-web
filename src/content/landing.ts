@@ -27,6 +27,20 @@ export const landing = {
     ctaSecondary: { label: "Hablemos",               href: "/contacto" },
   },
 
+  // — Bloque "Antes de conversar" en columna izquierda del hero, debajo
+  // de los CTAs. Acompaña psicológicamente al form: el visitante duda si
+  // llenarlo y lee al lado promesas concretas que bajan la barrera.
+  heroPromesas: {
+    eyebrow: "Antes de conversar",
+    headline: "Cómo trabajamos contigo",
+    items: [
+      "No necesitas tener todo claro. Solo el problema.",
+      "Si tu caso no es nuestro foco, te lo decimos en 15 minutos.",
+      "No te venderemos en la primera conversación. Comprendemos primero.",
+      "Respondemos en menos de 48h con preguntas concretas, no con plantillas.",
+    ],
+  },
+
   // — Form de contacto B2B (en el hero, lado derecho)
   // Versión "lead capture" — solo identidad. Tres campos editoriales
   // (tamaño organización, mensaje libre y adjunto) están guardados en
