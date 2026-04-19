@@ -11,7 +11,7 @@ import { landing } from "@/content/landing";
  */
 export default function HomePage() {
   return (
-    <main>
+    <>
       {/* ═══════════════════════ 01 · HERO ═══════════════════════ */}
       <SectionWrapper id="hero" tone="dark" spacing="xl">
         <div className="max-w-[820px]">
@@ -167,6 +167,6 @@ export default function HomePage() {
           </Reveal>
         </div>
       </SectionWrapper>
-    </main>
+    </>
   );
 }
