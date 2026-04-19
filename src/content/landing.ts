@@ -1,3 +1,8 @@
+// URL del sitio Aulentra — env var con fallback a dev local.
+// Cuando se defina URL de producción, sobrescribir con NEXT_PUBLIC_AULENTRA_URL.
+const AULENTRA_URL =
+  process.env.NEXT_PUBLIC_AULENTRA_URL ?? "http://localhost:3001";
+
 /**
  * Home (/) de Noventor — contenido "abrebocas".
  *
@@ -135,7 +140,7 @@ export const landing = {
       brandTagline: "Sistema operativo académico",
       pitch:
         "Un sistema operativo académico que organiza la operación completa de una institución educativa: estructura, personas, operación, horarios y visibilidad.",
-      cta: { label: "Conocer Aulentra", href: "#" }, // href pendiente · memoria project_web_hyperlinks_pending
+      cta: { label: "Conocer Aulentra", href: AULENTRA_URL }, // env: NEXT_PUBLIC_AULENTRA_URL
     },
     link: { label: "Ver todas las áreas de impacto", href: "/impacto" },
   },
