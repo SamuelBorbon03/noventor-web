@@ -36,10 +36,10 @@ export default function HomePage() {
 
             {/* Promesa al lead — anclada al fondo en lg+ para emparejar con form */}
             <Reveal delay={420} className="mt-12 lg:mt-auto lg:pt-14">
-              <div className="text-caption uppercase tracking-[0.22em] text-gold mb-4">
+              <div className="text-small uppercase tracking-[0.22em] text-gold mb-4 font-medium">
                 {landing.heroPromesa.eyebrow}
               </div>
-              <p className="font-serif italic text-h2 text-ivory leading-tight max-w-[560px] border-l-2 border-gold pl-6">
+              <p className="text-h2 text-ivory font-medium leading-tight tracking-tight max-w-[560px] border-l-2 border-gold pl-6">
                 {landing.heroPromesa.body}
               </p>
             </Reveal>
