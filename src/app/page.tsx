@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Reveal } from "@/components/ui/Reveal";
 import { landing } from "@/content/landing";
 import { HeroContactForm } from "./HeroContactForm";
+import { CycleSection } from "./CycleSection";
 
 /**
  * Home Noventor (/) — "abrebocas" a todas las rutas interiores.
@@ -95,16 +96,9 @@ export default function HomePage() {
           <h2 className="mt-6 text-h1 text-ivory font-bold max-w-[780px]">{landing.ciclo.headline}</h2>
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-x-5 gap-y-8">
-          {landing.ciclo.steps.map((s, i) => (
-            <Reveal key={s.n} delay={i * 60}>
-              <div className="pt-4 border-t border-gold/50">
-                <div className="font-mono text-caption text-gold tracking-wider mb-2">{s.n}</div>
-                <div className="text-h3 font-bold text-ivory">{s.title}</div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal delay={160} className="mt-12">
+          <CycleSection steps={landing.ciclo.steps} helper={landing.ciclo.helper} />
+        </Reveal>
 
         <Reveal delay={500} className="mt-10">
           <Button href={landing.ciclo.link.href} variant="link">

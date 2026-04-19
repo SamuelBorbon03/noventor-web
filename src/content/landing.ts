@@ -68,16 +68,55 @@ export const landing = {
   },
 
   // — Ciclo (timeline compacta · de 02-copy/04-como-trabaja.md)
+  // Cada fase tiene `brief` (1 línea siempre visible bajo el título) y
+  // `body` (descripción completa que aparece al hacer click en la fase).
   ciclo: {
     eyebrow: "Cómo trabajamos",
     headline: "Seis fases, un ciclo.",
+    helper: "Click en cualquier fase para ver el detalle.",
     steps: [
-      { n: "01", title: "Observar" },
-      { n: "02", title: "Investigar" },
-      { n: "03", title: "Diagnosticar" },
-      { n: "04", title: "Diseñar" },
-      { n: "05", title: "Ejecutar" },
-      { n: "06", title: "Verificar" },
+      {
+        n: "01",
+        title: "Observar",
+        brief: "Analizamos el sector. Identificamos fricciones reales.",
+        body:
+          "Analizamos el sector. Identificamos patrones, fricciones, puntos de quiebre. Buscamos problemáticas reales, no oportunidades de negocio.",
+      },
+      {
+        n: "02",
+        title: "Investigar",
+        brief: "Profundizamos en el problema. No avanzamos sin comprender.",
+        body:
+          "Profundizamos en la problemática. Contexto, variables, restricciones, intentos previos. No avanzamos hasta comprender.",
+      },
+      {
+        n: "03",
+        title: "Diagnosticar",
+        brief: "Separamos síntomas de causas con precisión.",
+        body:
+          "Separamos síntomas de causas. Definimos con precisión qué necesita cambiar y por qué. El diagnóstico determina todo lo que sigue.",
+      },
+      {
+        n: "04",
+        title: "Diseñar",
+        brief: "Creamos la solución adaptada al contexto real.",
+        body:
+          "Creamos la solución. Estratégica cuando el problema es de enfoque. Tecnológica cuando requiere escala. Siempre adaptada al contexto real.",
+      },
+      {
+        n: "05",
+        title: "Ejecutar",
+        brief: "Construimos. Implementamos. Entregamos funcionando.",
+        body:
+          "Construimos. Implementamos. No entregamos un plan — entregamos una solución funcionando. Donde la mayoría falla, Noventor empieza lo importante.",
+      },
+      {
+        n: "06",
+        title: "Verificar",
+        brief: "Medimos impacto. No declaramos victoria sin verificarlo.",
+        body:
+          "¿El problema se resolvió? ¿El impacto es medible? Si la respuesta es no, el ciclo continúa. No declaramos victoria hasta que el progreso sea verificable.",
+      },
     ],
     link: { label: "Ver el proceso completo", href: "/enfoque" },
   },
