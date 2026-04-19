@@ -6,8 +6,10 @@ import { cn } from "@/lib/cn";
 interface RevealProps extends HTMLAttributes<HTMLDivElement> {
   /** Retraso en ms — útil para escalonar reveals en grillas. */
   delay?: number;
-  /** Desplazamiento vertical inicial en píxeles. Default: 12. */
+  /** Desplazamiento vertical inicial en píxeles. Default: 28. */
   offset?: number;
+  /** Escala inicial — combinada con fade y translate, da sensación de "settle". Default: 0.97. */
+  scaleFrom?: number;
 }
 
 /**
@@ -19,7 +21,8 @@ export function Reveal({
   className,
   children,
   delay = 0,
-  offset = 12,
+  offset = 28,
+  scaleFrom = 0.97,
   style,
   ...props
 }: RevealProps) {
@@ -56,16 +59,16 @@ export function Reveal({
     <div
       ref={ref}
       className={cn(
-        // Easing tipo "luxury exit" (cubic-bezier(0.16, 1, 0.3, 1)) — más
-        // refinado que el ease estándar de Material. Duración 720ms para
-        // sensación premium sin perder agilidad.
-        "transition-[opacity,transform] duration-[720ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
-        visible ? "opacity-100 translate-y-0" : "opacity-0",
+        // Easing "luxury exit" + duración generosa. Combina opacity, translate y scale.
+        "transition-[opacity,transform] duration-[820ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform motion-reduce:transition-none",
+        visible ? "opacity-100" : "opacity-0",
         className
       )}
       style={{
         transitionDelay: `${delay}ms`,
-        transform: visible ? "translateY(0)" : `translateY(${offset}px)`,
+        transform: visible
+          ? "translateY(0) scale(1)"
+          : `translateY(${offset}px) scale(${scaleFrom})`,
         ...style,
       }}
       {...props}
