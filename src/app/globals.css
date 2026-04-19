@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+ * NOVENTOR — Tokens oficiales del brand kit (Obsidian premium)
+ * Fuente: /noventor_brand_kit/docs/noventor_brand_tokens.json
+ * ==========================================================================*/
+
+:root {
+  /* Obsidiana estética anterior + oros exactos del brand kit */
+  --color-obsidian: #090a0c;
+  --color-ivory:    #e9e2d5;
+  --color-graphite: #1b1e25;
+
+  /* Oros exactos del brand kit aprobado */
+  --color-gold:        #d8c29c;
+  --color-gold-soft:   #d8c29c;
+  --color-gold-deep:   #b89d70;
+  --color-gold-bright: #e5ce9f;
+
+  /* Superficies dark */
+  --surface:          #14161c;
+  --surface-elevated: #1e2128;
+  --surface-hover:    #2a2e38;
+
+  /* Bordes */
+  --border:        #2a2e38;
+  --border-soft:   #1a1c22;
+  --border-strong: #3a3f4b;
+
+  /* Marfil claro para secciones claras */
+  --color-paper: #f5efe3;
+
+  /* Semánticos */
+  --bg-primary:     var(--color-obsidian);
+  --bg-secondary:   var(--color-paper);
+  --text-primary:   var(--color-ivory);
+  --text-inverse:   var(--color-graphite);
+  --text-secondary: rgba(230, 224, 214, 0.65);
+  --text-accent:    var(--color-gold);
+
+  /* Gradiente de marca — oros exactos */
+  --gold-gradient:
+    linear-gradient(135deg, #e5ce9f 0%, #d8c29c 40%, #b89d70 100%);
+
+  /* Transición estándar */
+  --ease-std:     cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-std: 200ms;
+}
+
+/* ----------------------------------------------------------------------------
+ * Base
+ * ---------------------------------------------------------------------------*/
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  letter-spacing: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ----------------------------------------------------------------------------
+ * Headings — jerarquía institucional
+ * ---------------------------------------------------------------------------*/
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+/* ----------------------------------------------------------------------------
+ * Accesibilidad — reduced motion
+ * ---------------------------------------------------------------------------*/
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+ * Focus visible — acento oro sobre dark
+ * ---------------------------------------------------------------------------*/
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-obsidian);
+}
