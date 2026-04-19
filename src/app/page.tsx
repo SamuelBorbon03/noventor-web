@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { Reveal } from "@/components/ui/Reveal";
 import { landing } from "@/content/landing";
+import { HeroContactForm } from "./HeroContactForm";
 
 /**
  * Home Noventor (/) — "abrebocas" a todas las rutas interiores.
@@ -14,21 +15,29 @@ export default function HomePage() {
     <>
       {/* ═══════════════════════ 01 · HERO ═══════════════════════ */}
       <SectionWrapper id="hero" tone="dark" spacing="xl">
-        <div className="max-w-[820px]">
-          <Reveal>
-            <Badge tone="gold" className="mb-8">{landing.hero.eyebrow}</Badge>
+        <div className="grid lg:grid-cols-[1fr_460px] gap-12 xl:gap-16 items-start">
+          {/* Izquierda · copy del hero */}
+          <div className="max-w-[680px]">
+            <Reveal>
+              <Badge tone="gold" className="mb-8">{landing.hero.eyebrow}</Badge>
+            </Reveal>
+            <Reveal delay={80}>
+              <h1 className="text-display text-ivory">{landing.hero.headline}</h1>
+            </Reveal>
+            <Reveal delay={160}>
+              <p className="mt-6 text-body-l text-ivory/75">{landing.hero.subtitle}</p>
+            </Reveal>
+            <Reveal delay={240} className="mt-8 flex flex-wrap gap-4">
+              <Button href={landing.hero.ctaPrimary.href} variant="primary">{landing.hero.ctaPrimary.label}</Button>
+              <Button href={landing.hero.ctaSecondary.href} variant="secondary">{landing.hero.ctaSecondary.label}</Button>
+            </Reveal>
+            <Reveal delay={320} className="mt-10 h-px w-28 bg-gold-gradient" />
+          </div>
+
+          {/* Derecha · form B2B */}
+          <Reveal delay={200}>
+            <HeroContactForm />
           </Reveal>
-          <Reveal delay={80}>
-            <h1 className="text-display text-ivory">{landing.hero.headline}</h1>
-          </Reveal>
-          <Reveal delay={160}>
-            <p className="mt-6 text-body-l text-ivory/75 max-w-[680px]">{landing.hero.subtitle}</p>
-          </Reveal>
-          <Reveal delay={240} className="mt-8 flex flex-wrap gap-4">
-            <Button href={landing.hero.ctaPrimary.href} variant="primary">{landing.hero.ctaPrimary.label}</Button>
-            <Button href={landing.hero.ctaSecondary.href} variant="secondary">{landing.hero.ctaSecondary.label}</Button>
-          </Reveal>
-          <Reveal delay={320} className="mt-10 h-px w-28 bg-gold-gradient" />
         </div>
       </SectionWrapper>
 
