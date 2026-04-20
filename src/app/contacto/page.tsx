@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/PageHero";
-import { NoventorIsotipo } from "@/components/ui/NoventorIsotipo";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { Badge } from "@/components/ui/Badge";
 import { Reveal } from "@/components/ui/Reveal";
@@ -21,8 +20,12 @@ export default function ContactoPage() {
         subtitle={contacto.hero.subtitle}
       />
 
-      {/* ─── Formulario ─── */}
-      <SectionWrapper tone="dark" spacing="lg" className="border-t border-border-soft">
+      {/* ─── Formulario ───
+          Sección con bg deeper (#05060A · obsidiana exacta del brand kit
+          y del fondo nativo del logo PNG) para que el isotipo se integre
+          sin recuadro. Crea un "well" sutilmente más oscuro que da
+          profundidad a la sección — efecto premium, no jarring. */}
+      <SectionWrapper tone="dark" spacing="lg" className="!bg-[#05060A] border-t border-border-soft">
         <div className="grid lg:grid-cols-[1fr_460px] gap-12 lg:items-stretch">
           {/* Columna izq: contexto + promesa anclada al fondo */}
           <div className="flex flex-col">
@@ -36,14 +39,20 @@ export default function ContactoPage() {
               <p className="mt-5 text-body-l text-ivory/75 max-w-[460px]">{contacto.form.helper}</p>
             </Reveal>
 
-            {/* Brand mark · NoventorIsotipo SVG (vector · infinita
-                resolución · sin recuadro · sin pixelación al escalar).
-                Misma forma del isotipo oficial reconstruida con paths +
-                5-stop gradient + highlight diagonal + drop shadow para
-                igualar el premium feel del PNG. */}
+            {/* Brand mark · logo primary alta resolución (600×290) del
+                brand kit oficial. La sección tiene bg #05060A igual al
+                PNG → recuadro invisible. */}
             <Reveal delay={300} className="mt-12 lg:mt-0 lg:flex-1 lg:flex lg:items-center">
               <div className="flex flex-col items-start gap-7 max-w-[460px]">
-                <NoventorIsotipo size={160} className="shrink-0" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/brand/noventor_logo_primary_dark.png"
+                  alt="Logo Noventor"
+                  width={300}
+                  height={145}
+                  draggable={false}
+                  className="block select-none shrink-0"
+                />
                 <p className="font-serif italic text-h2 text-ivory/85 leading-snug">
                   {contacto.brandMark.slogan}
                 </p>
