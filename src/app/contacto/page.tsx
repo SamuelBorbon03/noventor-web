@@ -43,10 +43,10 @@ export default function ContactoPage() {
               <div className="flex flex-col items-start gap-7 max-w-[460px]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/brand/noventor_horizontal_transparent.png"
+                  src="/brand/noventor_logo_primary_transparent.png"
                   alt="Logo Noventor"
                   width={300}
-                  height={65}
+                  height={145}
                   draggable={false}
                   className="block select-none shrink-0"
                 />
