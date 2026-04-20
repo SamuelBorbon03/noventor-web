@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { Badge } from "@/components/ui/Badge";
@@ -35,14 +36,22 @@ export default function ContactoPage() {
               <p className="mt-5 text-body-l text-ivory/75 max-w-[460px]">{contacto.form.helper}</p>
             </Reveal>
 
-            {/* Promesa anclada al fondo en lg+ para emparejar con form */}
+            {/* Brand mark · isotipo + slogan al lado · anclado al fondo */}
             <Reveal delay={300} className="mt-12 lg:mt-auto lg:pt-14">
-              <div className="text-small uppercase tracking-[0.22em] text-gold mb-4 font-medium">
-                {contacto.promesa.eyebrow}
+              <div className="flex items-center gap-5 max-w-[480px]">
+                <Image
+                  src="/brand/noventor_isotipo_dark.png"
+                  alt="Isotipo Noventor"
+                  width={64}
+                  height={64}
+                  draggable={false}
+                  className="shrink-0 select-none"
+                  style={{ mixBlendMode: "lighten" }}
+                />
+                <p className="font-serif italic text-body-l text-ivory/85 leading-snug border-l-2 border-gold pl-5">
+                  {contacto.brandMark.slogan}
+                </p>
               </div>
-              <p className="text-h2 text-ivory font-medium leading-tight tracking-tight max-w-[480px] border-l-2 border-gold pl-6">
-                {contacto.promesa.body}
-              </p>
             </Reveal>
           </div>
 

@@ -17,13 +17,12 @@ export const contacto = {
       "Noventor no empieza con una propuesta comercial. Empieza por entender tu problema. Si hay una problemática real que necesita solución, conversemos.",
   },
 
-  // — Promesa anclada al fondo de la columna izquierda (rellena el void
+  // — Brand mark anclado al fondo de la columna izquierda (rellena el void
   //   bajo el headline para emparejar con altura del form a la derecha).
-  //   Mensaje específico del momento de enviar — distinto a la promesa
-  //   de la home ("Tu parte es traer el problema...") para no repetir.
-  promesa: {
-    eyebrow: "Antes de enviar",
-    body: "No respondemos con plantillas. Cada mensaje lo lee una persona.",
+  //   Wordmark Noventor + slogan oficial — pesa visualmente sin recurrir
+  //   a otro bloque de copy.
+  brandMark: {
+    slogan: "Transformamos problemáticas reales en soluciones de alto impacto.",
   },
 
   // — Formulario (estructura sugerida por 02-copy/08-cta.md: máximo 3 campos)
