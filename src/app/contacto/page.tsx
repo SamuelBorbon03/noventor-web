@@ -36,19 +36,24 @@ export default function ContactoPage() {
               <p className="mt-5 text-body-l text-ivory/75 max-w-[460px]">{contacto.form.helper}</p>
             </Reveal>
 
-            {/* Brand mark · isotipo PNG oficial del brand kit + slogan
-                izquierda-alineado · centrado vertical en el void */}
+            {/* Brand mark · isotipo PNG dentro de chip obsidian (mismo bg
+                exacto del PNG #05060A → seam invisible) + slogan abajo
+                · alineado a la izquierda · centrado vertical en el void */}
             <Reveal delay={300} className="mt-12 lg:mt-0 lg:flex-1 lg:flex lg:items-center">
               <div className="flex flex-col items-start gap-7 max-w-[460px]">
-                <Image
-                  src="/brand/noventor_isotipo_dark.png"
-                  alt="Isotipo Noventor"
-                  width={140}
-                  height={140}
-                  draggable={false}
-                  className="shrink-0 select-none"
-                  style={{ mixBlendMode: "lighten" }}
-                />
+                <span
+                  className="inline-flex items-center justify-center rounded-lg shrink-0"
+                  style={{ background: "#05060A", padding: "20px" }}
+                >
+                  <Image
+                    src="/brand/noventor_isotipo_dark.png"
+                    alt="Isotipo Noventor"
+                    width={120}
+                    height={120}
+                    draggable={false}
+                    className="shrink-0 select-none block"
+                  />
+                </span>
                 <p className="font-serif italic text-h2 text-ivory/85 leading-snug">
                   {contacto.brandMark.slogan}
                 </p>
