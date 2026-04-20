@@ -45,8 +45,8 @@ export default function ContactoPage() {
                 <img
                   src="/brand/noventor_logo_primary_transparent.png"
                   alt="Logo Noventor"
-                  width={300}
-                  height={145}
+                  width={440}
+                  height={213}
                   draggable={false}
                   className="block select-none shrink-0"
                 />
