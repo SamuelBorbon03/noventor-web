@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { Badge } from "@/components/ui/Badge";
@@ -36,24 +35,20 @@ export default function ContactoPage() {
               <p className="mt-5 text-body-l text-ivory/75 max-w-[460px]">{contacto.form.helper}</p>
             </Reveal>
 
-            {/* Brand mark · isotipo PNG dentro de chip obsidian (mismo bg
-                exacto del PNG #05060A → seam invisible) + slogan abajo
-                · alineado a la izquierda · centrado vertical en el void */}
+            {/* Brand mark · isotipo PNG con mix-blend-lighten directo sobre
+                el <img> plano (no next/image, evita wrapper que rompe blend) */}
             <Reveal delay={300} className="mt-12 lg:mt-0 lg:flex-1 lg:flex lg:items-center">
               <div className="flex flex-col items-start gap-7 max-w-[460px]">
-                <span
-                  className="inline-flex items-center justify-center rounded-lg shrink-0"
-                  style={{ background: "#05060A", padding: "20px" }}
-                >
-                  <Image
-                    src="/brand/noventor_isotipo_dark.png"
-                    alt="Isotipo Noventor"
-                    width={120}
-                    height={120}
-                    draggable={false}
-                    className="shrink-0 select-none block"
-                  />
-                </span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/brand/noventor_isotipo_dark.png"
+                  alt="Isotipo Noventor"
+                  width={140}
+                  height={140}
+                  draggable={false}
+                  className="block select-none shrink-0"
+                  style={{ mixBlendMode: "lighten" }}
+                />
                 <p className="font-serif italic text-h2 text-ivory/85 leading-snug">
                   {contacto.brandMark.slogan}
                 </p>
