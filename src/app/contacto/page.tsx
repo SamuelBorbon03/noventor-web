@@ -35,11 +35,11 @@ export default function ContactoPage() {
               <p className="mt-5 text-body-l text-ivory/75 max-w-[460px]">{contacto.form.helper}</p>
             </Reveal>
 
-            {/* Brand mark · logo primary transparente (procesado del PNG
-                oficial del brand kit) + promesa de marca debajo.
-                lg:pt-24 baja el bloque del centro para que respire mejor
-                con el final del form a la derecha. */}
-            <Reveal delay={300} className="mt-12 lg:mt-0 lg:flex-1 lg:flex lg:items-center lg:pt-24">
+            {/* Brand mark · logo primary transparente + concepto institucional
+                debajo en uppercase tracking-amplio.
+                lg:items-end ancla el bloque al fondo de la columna; lg:pb-6
+                mantiene respiración respecto al borde inferior. */}
+            <Reveal delay={300} className="mt-12 lg:mt-0 lg:flex-1 lg:flex lg:items-end lg:pb-6">
               <div className="flex flex-col items-start gap-7 max-w-[460px]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -50,7 +50,7 @@ export default function ContactoPage() {
                   draggable={false}
                   className="block select-none shrink-0"
                 />
-                <p className="font-serif italic text-h2 text-ivory/85 leading-snug">
+                <p className="font-medium uppercase tracking-[0.18em] text-base text-ivory/80 leading-relaxed">
                   {contacto.brandMark.slogan}
                 </p>
               </div>

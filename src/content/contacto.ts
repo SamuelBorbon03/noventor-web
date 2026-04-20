@@ -22,11 +22,10 @@ export const contacto = {
   //   Wordmark Noventor + slogan oficial — pesa visualmente sin recurrir
   //   a otro bloque de copy.
   brandMark: {
-    // Slogan editorial debajo del logo — la promesa central que define
-    // la relación con Noventor (misma usada en home). El slogan oficial
-    // "Transformamos problemáticas reales en soluciones de alto impacto"
-    // ya está dentro del PNG primary, así que aquí va este complemento.
-    slogan: "Tu parte es traer el problema. La nuestra, comprenderlo.",
+    // Concepto institucional debajo del logo — los 3 pilares como mantra
+    // editorial. El slogan oficial ("Transformamos problemáticas...") ya
+    // está dentro del PNG primary, así que aquí va este complemento.
+    slogan: "Noventor es progreso, investigación y solución.",
   },
 
   // — Formulario (estructura sugerida por 02-copy/08-cta.md: máximo 3 campos)
