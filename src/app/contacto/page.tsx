@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { PageHero } from "@/components/ui/PageHero";
+import { NoventorIsotipo } from "@/components/ui/NoventorIsotipo";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { Badge } from "@/components/ui/Badge";
 import { Reveal } from "@/components/ui/Reveal";
@@ -36,20 +36,12 @@ export default function ContactoPage() {
               <p className="mt-5 text-body-l text-ivory/75 max-w-[460px]">{contacto.form.helper}</p>
             </Reveal>
 
-            {/* Brand mark · isotipo arriba + slogan abajo · centrado vertical
-                en el void de la columna izquierda (en lg+) */}
-            <Reveal delay={300} className="mt-12 lg:mt-0 lg:flex-1 lg:flex lg:items-center">
-              <div className="flex flex-col items-start gap-5 max-w-[440px]">
-                <Image
-                  src="/brand/noventor_isotipo_dark.png"
-                  alt="Isotipo Noventor"
-                  width={88}
-                  height={88}
-                  draggable={false}
-                  className="shrink-0 select-none"
-                  style={{ mixBlendMode: "lighten" }}
-                />
-                <p className="font-serif italic text-h3 text-ivory/85 leading-snug">
+            {/* Brand mark · isotipo SVG transparente + slogan abajo
+                · centrado vertical y horizontal en el void de la columna */}
+            <Reveal delay={300} className="mt-12 lg:mt-0 lg:flex-1 lg:flex lg:items-center lg:justify-center">
+              <div className="flex flex-col items-center gap-7 text-center max-w-[440px]">
+                <NoventorIsotipo size={140} />
+                <p className="font-serif italic text-h2 text-ivory/85 leading-snug">
                   {contacto.brandMark.slogan}
                 </p>
               </div>
