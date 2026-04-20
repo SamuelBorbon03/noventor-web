@@ -22,9 +22,9 @@ export default function ContactoPage() {
 
       {/* ─── Formulario ─── */}
       <SectionWrapper tone="dark" spacing="lg" className="border-t border-border-soft">
-        <div className="grid lg:grid-cols-[1fr_460px] gap-12">
-          {/* Columna izq: contexto */}
-          <div>
+        <div className="grid lg:grid-cols-[1fr_460px] gap-12 lg:items-stretch">
+          {/* Columna izq: contexto + promesa anclada al fondo */}
+          <div className="flex flex-col">
             <Reveal>
               <Badge tone="gold">{contacto.form.eyebrow}</Badge>
             </Reveal>
@@ -33,6 +33,16 @@ export default function ContactoPage() {
             </Reveal>
             <Reveal delay={160}>
               <p className="mt-5 text-body-l text-ivory/75 max-w-[460px]">{contacto.form.helper}</p>
+            </Reveal>
+
+            {/* Promesa anclada al fondo en lg+ para emparejar con form */}
+            <Reveal delay={300} className="mt-12 lg:mt-auto lg:pt-14">
+              <div className="text-small uppercase tracking-[0.22em] text-gold mb-4 font-medium">
+                {contacto.promesa.eyebrow}
+              </div>
+              <p className="text-h2 text-ivory font-medium leading-tight tracking-tight max-w-[480px] border-l-2 border-gold pl-6">
+                {contacto.promesa.body}
+              </p>
             </Reveal>
           </div>
 
