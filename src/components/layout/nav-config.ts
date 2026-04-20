@@ -9,4 +9,4 @@ export const NAV_LINKS = [
   { label: "Nosotros",   href: "/nosotros" },
 ] as const;
 
-export const NAV_CTA = { label: "Hablemos", href: "/contacto" } as const;
+export const NAV_CTA = { label: "Soporte", href: "/soporte" } as const;

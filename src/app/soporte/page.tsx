@@ -3,21 +3,21 @@ import { PageHero } from "@/components/ui/PageHero";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { Badge } from "@/components/ui/Badge";
 import { Reveal } from "@/components/ui/Reveal";
-import { contacto } from "@/content/contacto";
+import { soporte } from "@/content/soporte";
 import { ContactForm } from "./ContactForm";
 
 export const metadata: Metadata = {
-  title: "Contacto — Noventor",
-  description: contacto.hero.subtitle,
+  title: "Soporte — Noventor",
+  description: soporte.hero.subtitle,
 };
 
 export default function ContactoPage() {
   return (
     <>
       <PageHero
-        eyebrow={contacto.hero.eyebrow}
-        headline={contacto.hero.headline}
-        subtitle={contacto.hero.subtitle}
+        eyebrow={soporte.hero.eyebrow}
+        headline={soporte.hero.headline}
+        subtitle={soporte.hero.subtitle}
       />
 
       {/* ─── Formulario ─── */}
@@ -26,13 +26,13 @@ export default function ContactoPage() {
           {/* Columna izq: contexto + promesa anclada al fondo */}
           <div className="flex flex-col">
             <Reveal>
-              <Badge tone="gold">{contacto.form.eyebrow}</Badge>
+              <Badge tone="gold">{soporte.form.eyebrow}</Badge>
             </Reveal>
             <Reveal delay={80}>
-              <h2 className="mt-6 text-h1 text-ivory font-bold max-w-[480px]">{contacto.form.headline}</h2>
+              <h2 className="mt-6 text-h1 text-ivory font-bold max-w-[480px]">{soporte.form.headline}</h2>
             </Reveal>
             <Reveal delay={160}>
-              <p className="mt-5 text-body-l text-ivory/75 max-w-[460px]">{contacto.form.helper}</p>
+              <p className="mt-5 text-body-l text-ivory/75 max-w-[460px]">{soporte.form.helper}</p>
             </Reveal>
 
             {/* Brand mark · logo primary transparente + concepto institucional
@@ -51,7 +51,7 @@ export default function ContactoPage() {
                   className="block select-none shrink-0"
                 />
                 <p className="font-medium uppercase tracking-[0.18em] text-base text-ivory/80 leading-relaxed">
-                  {contacto.brandMark.slogan}
+                  {soporte.brandMark.slogan}
                 </p>
               </div>
             </Reveal>
@@ -66,10 +66,10 @@ export default function ContactoPage() {
 
       {/* ─── Canales ─── */}
       <SectionWrapper tone="dark" spacing="lg" className="border-t border-border-soft">
-        <Reveal><Badge tone="neutral">{contacto.canales.eyebrow}</Badge></Reveal>
+        <Reveal><Badge tone="neutral">{soporte.canales.eyebrow}</Badge></Reveal>
 
         <div className="mt-10 grid sm:grid-cols-3 gap-6 max-w-[820px]">
-          {contacto.canales.items.map((c) => (
+          {soporte.canales.items.map((c) => (
             <Reveal key={c.label}>
               <div className="pt-4 border-t border-gold/40">
                 <div className="text-caption uppercase tracking-[0.22em] text-gold mb-2">{c.label}</div>
@@ -84,7 +84,7 @@ export default function ContactoPage() {
         </div>
 
         <Reveal delay={300} className="mt-16 max-w-[680px]">
-          <p className="font-serif italic text-h3 text-gold-soft border-l-2 border-gold pl-5">{contacto.signature}</p>
+          <p className="font-serif italic text-h3 text-gold-soft border-l-2 border-gold pl-5">{soporte.signature}</p>
         </Reveal>
       </SectionWrapper>
     </>

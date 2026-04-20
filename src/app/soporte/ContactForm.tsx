@@ -1,9 +1,9 @@
 "use client";
 
-import { contacto } from "@/content/contacto";
+import { soporte } from "@/content/soporte";
 
 /**
- * ContactForm — UI del formulario de contacto.
+ * ContactForm — UI del formulario de soporte.
  * Provisional: el handler real (POST a backend / email) se cablea más
  * adelante cuando definamos el destino. Por ahora solo previene el reload.
  */
@@ -13,7 +13,7 @@ export function ContactForm() {
       className="p-6 md:p-7 rounded-card bg-surface border border-border-soft"
       onSubmit={(e) => e.preventDefault()}
     >
-      {contacto.form.fields.map((f) => (
+      {soporte.form.fields.map((f) => (
         <div key={f.name} className="mb-5 last:mb-7">
           <label
             htmlFor={f.name}
@@ -46,11 +46,11 @@ export function ContactForm() {
         type="submit"
         className="w-full px-7 py-3 rounded-md bg-gold-gradient text-obsidian font-semibold text-base hover:opacity-90 active:scale-[0.98] transition-all"
       >
-        {contacto.form.submit}
+        {soporte.form.submit}
       </button>
 
       <p className="mt-3 text-caption text-ivory/45 leading-relaxed">
-        {contacto.form.support}
+        {soporte.form.support}
       </p>
     </form>
   );

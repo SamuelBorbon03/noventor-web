@@ -44,8 +44,8 @@ export function Footer() {
                 </li>
               ))}
               <li>
-                <Link href="/contacto" className="text-small text-ivory/75 hover:text-gold transition-colors">
-                  Contacto
+                <Link href="/soporte" className="text-small text-ivory/75 hover:text-gold transition-colors">
+                  Soporte
                 </Link>
               </li>
             </ul>

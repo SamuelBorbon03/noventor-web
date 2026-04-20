@@ -29,7 +29,7 @@ export const landing = {
     subtitle:
       "Noventor investiga las problemáticas que frenan el progreso de empresas y sectores. Las comprende. Las transforma en soluciones estratégicas y tecnológicas que generen resultados sostenibles.",
     ctaPrimary:   { label: "Conoce nuestro enfoque", href: "/enfoque" },
-    ctaSecondary: { label: "Hablemos",               href: "/contacto" },
+    ctaSecondary: { label: "Hablemos",               href: "#cta-form" }, // scroll al form de contacto (home)
   },
 
   // — Statement editorial bajo los CTAs del hero (columna izquierda).
@@ -151,7 +151,7 @@ export const landing = {
     headline: "¿Tienes una problemática que frena tu progreso?",
     subtitle:
       "Noventor no empieza con una propuesta comercial. Empieza por entender tu problema. Si hay una problemática real que necesita solución, conversemos.",
-    ctaPrimary: { label: "Hablemos", href: "/contacto" },
+    ctaPrimary: { label: "Hablemos", href: "#cta-form" }, // scroll al form de contacto (home)
     signature: "Existimos para convertir problemáticas complejas en progreso tangible.",
   },
 } as const;
