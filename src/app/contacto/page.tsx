@@ -35,11 +35,11 @@ export default function ContactoPage() {
               <p className="mt-5 text-body-l text-ivory/75 max-w-[460px]">{contacto.form.helper}</p>
             </Reveal>
 
-            {/* Brand mark · logo horizontal procesado a transparente
-                (script: scripts/strip-isotipo-bg.js noventor_horizontal_dark).
-                Mismo PNG oficial del brand kit, fondo extraído (86.5% pixels
-                a alpha=0), sin recuadro al renderizarlo sobre cualquier bg. */}
-            <Reveal delay={300} className="mt-12 lg:mt-0 lg:flex-1 lg:flex lg:items-center">
+            {/* Brand mark · logo primary transparente (procesado del PNG
+                oficial del brand kit) + promesa de marca debajo.
+                lg:pt-24 baja el bloque del centro para que respire mejor
+                con el final del form a la derecha. */}
+            <Reveal delay={300} className="mt-12 lg:mt-0 lg:flex-1 lg:flex lg:items-center lg:pt-24">
               <div className="flex flex-col items-start gap-7 max-w-[460px]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
