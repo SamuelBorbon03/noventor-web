@@ -20,12 +20,8 @@ export default function ContactoPage() {
         subtitle={contacto.hero.subtitle}
       />
 
-      {/* ─── Formulario ───
-          Sección con bg deeper (#05060A · obsidiana exacta del brand kit
-          y del fondo nativo del logo PNG) para que el isotipo se integre
-          sin recuadro. Crea un "well" sutilmente más oscuro que da
-          profundidad a la sección — efecto premium, no jarring. */}
-      <SectionWrapper tone="dark" spacing="lg" className="!bg-[#05060A] border-t border-border-soft">
+      {/* ─── Formulario ─── */}
+      <SectionWrapper tone="dark" spacing="lg" className="border-t border-border-soft">
         <div className="grid lg:grid-cols-[1fr_460px] gap-12 lg:items-stretch">
           {/* Columna izq: contexto + promesa anclada al fondo */}
           <div className="flex flex-col">
@@ -39,14 +35,15 @@ export default function ContactoPage() {
               <p className="mt-5 text-body-l text-ivory/75 max-w-[460px]">{contacto.form.helper}</p>
             </Reveal>
 
-            {/* Brand mark · logo primary alta resolución (600×290) del
-                brand kit oficial. La sección tiene bg #05060A igual al
-                PNG → recuadro invisible. */}
+            {/* Brand mark · logo horizontal procesado a transparente
+                (script: scripts/strip-isotipo-bg.js noventor_horizontal_dark).
+                Mismo PNG oficial del brand kit, fondo extraído (86.5% pixels
+                a alpha=0), sin recuadro al renderizarlo sobre cualquier bg. */}
             <Reveal delay={300} className="mt-12 lg:mt-0 lg:flex-1 lg:flex lg:items-center">
               <div className="flex flex-col items-start gap-7 max-w-[460px]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/brand/noventor_horizontal_dark.png"
+                  src="/brand/noventor_horizontal_transparent.png"
                   alt="Logo Noventor"
                   width={300}
                   height={65}
