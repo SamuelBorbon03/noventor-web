@@ -35,19 +35,19 @@ export default function ContactoPage() {
               <p className="mt-5 text-body-l text-ivory/75 max-w-[460px]">{contacto.form.helper}</p>
             </Reveal>
 
-            {/* Brand mark · isotipo PNG con mix-blend-lighten directo sobre
-                el <img> plano (no next/image, evita wrapper que rompe blend) */}
+            {/* Brand mark · isotipo PNG OFICIAL del brand kit, procesado
+                para tener fondo transparente (script: scripts/strip-isotipo-bg.js).
+                Es el mismo PNG aprobado, sin recuadro, integrado al fondo. */}
             <Reveal delay={300} className="mt-12 lg:mt-0 lg:flex-1 lg:flex lg:items-center">
               <div className="flex flex-col items-start gap-7 max-w-[460px]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/brand/noventor_isotipo_dark.png"
+                  src="/brand/noventor_isotipo_transparent.png"
                   alt="Isotipo Noventor"
                   width={140}
-                  height={140}
+                  height={125}
                   draggable={false}
                   className="block select-none shrink-0"
-                  style={{ mixBlendMode: "lighten" }}
                 />
                 <p className="font-serif italic text-h2 text-ivory/85 leading-snug">
                   {contacto.brandMark.slogan}
