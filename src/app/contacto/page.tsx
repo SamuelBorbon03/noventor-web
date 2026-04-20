@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/PageHero";
+import { NoventorIsotipo } from "@/components/ui/NoventorIsotipo";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { Badge } from "@/components/ui/Badge";
 import { Reveal } from "@/components/ui/Reveal";
@@ -35,20 +36,14 @@ export default function ContactoPage() {
               <p className="mt-5 text-body-l text-ivory/75 max-w-[460px]">{contacto.form.helper}</p>
             </Reveal>
 
-            {/* Brand mark · isotipo PNG OFICIAL del brand kit, procesado
-                para tener fondo transparente (script: scripts/strip-isotipo-bg.js).
-                Es el mismo PNG aprobado, sin recuadro, integrado al fondo. */}
+            {/* Brand mark · NoventorIsotipo SVG (vector · infinita
+                resolución · sin recuadro · sin pixelación al escalar).
+                Misma forma del isotipo oficial reconstruida con paths +
+                5-stop gradient + highlight diagonal + drop shadow para
+                igualar el premium feel del PNG. */}
             <Reveal delay={300} className="mt-12 lg:mt-0 lg:flex-1 lg:flex lg:items-center">
               <div className="flex flex-col items-start gap-7 max-w-[460px]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/brand/noventor_isotipo_transparent.png"
-                  alt="Isotipo Noventor"
-                  width={140}
-                  height={125}
-                  draggable={false}
-                  className="block select-none shrink-0"
-                />
+                <NoventorIsotipo size={160} className="shrink-0" />
                 <p className="font-serif italic text-h2 text-ivory/85 leading-snug">
                   {contacto.brandMark.slogan}
                 </p>
