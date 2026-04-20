@@ -26,11 +26,14 @@ const arg = process.argv[2];
 const isAll = arg === "--all";
 const baseName = arg && !isAll ? arg.replace(/\.png$/, "") : "noventor_isotipo_dark";
 
-// Threshold de oscuridad para considerar un pixel como "fondo".
-// PNG bg es ~RGB(5,6,10) sum=21. Tolerancia para antialias de bordes.
-// Para PNGs con wordmark/lockup también funciona si la N gold tiene
-// luminosidad >> 90 (siempre se cumple en oros del brand kit).
-const DARK_THRESHOLD = 90; // sum de R+G+B
+// Detección dual:
+//   1. Pixel oscuro (sum bajo) → bg sólido
+//   2. Pixel grayish (max - min bajo, sin croma) → bg o gradiente residual
+// El oro del brand kit tiene croma fuerte (R > G > B con diff > 40), así
+// que los pixels gold nunca se eliminan por la regla de croma.
+const DARK_SUM_THRESHOLD = 90;       // bg sólido oscuro
+const GRAYISH_MAX_SUM    = 380;      // hasta este nivel de brillo, si es grayish también es bg/gradiente
+const GRAYISH_DELTA_MAX  = 18;       // si max-min < 18 → grayscale (sin croma)
 
 function strip(name) {
   const src = path.join(BRAND_DIR, `${name}.png`);
@@ -57,7 +60,15 @@ function strip(name) {
     const b = pixels[i + 2];
     const sum = r + g + b;
 
-    if (sum < DARK_THRESHOLD) {
+    // Regla 1 · pixel oscuro sólido = bg
+    const isDarkBg = sum < DARK_SUM_THRESHOLD;
+
+    // Regla 2 · pixel grayish (sin croma) y no-brillante = bg o gradiente residual
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    const isGrayish = (max - min) < GRAYISH_DELTA_MAX && sum < GRAYISH_MAX_SUM;
+
+    if (isDarkBg || isGrayish) {
       pixels[i + 3] = 0;
       stripped++;
     } else {
@@ -72,7 +83,7 @@ function strip(name) {
   const pct = ((stripped / total) * 100).toFixed(1);
 
   console.log(`  ✓ ${name}.png`);
-  console.log(`     bg sample (0,0): rgb(${bgR},${bgG},${bgB})  threshold sum<${DARK_THRESHOLD}`);
+  console.log(`     bg sample (0,0): rgb(${bgR},${bgG},${bgB})  thresholds: dark<${DARK_SUM_THRESHOLD}  grayish(maxSum<${GRAYISH_MAX_SUM},Δ<${GRAYISH_DELTA_MAX})`);
   console.log(`     stripped: ${stripped.toLocaleString()} (${pct}%)  ·  kept: ${kept.toLocaleString()}`);
   console.log(`     dim: ${width}×${height}  ·  output: ${(buffer.length / 1024).toFixed(1)} KB`);
   console.log(`     → ${path.basename(out)}`);
