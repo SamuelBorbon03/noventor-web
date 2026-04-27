@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 import { NAV_LINKS, NAV_CTA } from "./nav-config";
 import { MobileNav } from "./MobileNav";
-import { PortalEmpresarial } from "./PortalEmpresarial";
 
 export function Header() {
   const pathname = usePathname();
@@ -30,6 +29,12 @@ export function Header() {
       cancelAnimationFrame(raf);
     };
   }, []);
+
+  // El Portal Empresarial tiene su propio chrome (topbar + sidebar).
+  // Ocultamos el Header público en cualquier ruta bajo /portal.
+  // Nota: el early return DEBE ir después de todos los hooks para no violar
+  // las rules of hooks de React (causaría "Rendered fewer hooks than expected").
+  if (pathname.startsWith("/admin")) return null;
 
   return (
     <header
@@ -64,10 +69,9 @@ export function Header() {
                 </Link>
               );
             })}
-            <Button href={NAV_CTA.href} variant="link">
+            <Button href={NAV_CTA.href} variant="primary" className="!py-2.5 !px-5 !text-small">
               {NAV_CTA.label}
             </Button>
-            <PortalEmpresarial />
           </nav>
 
           <MobileNav />

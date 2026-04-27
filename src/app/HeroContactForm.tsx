@@ -1,7 +1,14 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { landing } from "@/content/landing";
+
+const FORM_COPY = {
+  eyebrow:   "Empieza aquí",
+  headline:  "Cuéntanos tu problemática.",
+  helper:    "Sin plantillas, sin spam. Solo una conversación real sobre lo que necesitas.",
+  submit:    "Enviar mensaje",
+  microcopy: "Tu información solo se usa para responder a tu consulta.",
+} as const;
 
 const inputClasses =
   "w-full px-4 py-2.5 rounded-md bg-obsidian border border-border text-ivory placeholder-ivory/30 text-small focus:outline-none focus:border-gold transition-colors";
@@ -43,7 +50,7 @@ function FieldLabel({ htmlFor, children, optional = false }: {
  * defina destino de los leads.
  */
 export function HeroContactForm() {
-  const { eyebrow, headline, helper, submit, microcopy } = landing.heroForm;
+  const { eyebrow, headline, helper, submit, microcopy } = FORM_COPY;
 
   return (
     <form

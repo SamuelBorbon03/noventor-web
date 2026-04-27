@@ -3,10 +3,8 @@
  * Punto único para añadir, quitar o reordenar rutas.
  */
 export const NAV_LINKS = [
-  { label: "Enfoque",    href: "/enfoque" },
-  { label: "Impacto",    href: "/impacto" },
-  { label: "Soluciones", href: "/soluciones" },
-  { label: "Nosotros",   href: "/nosotros" },
+  { label: "Herramientas", href: "/herramientas" },
+  { label: "Nosotros",     href: "/nosotros" },
 ] as const;
 
-export const NAV_CTA = { label: "Soporte", href: "/soporte" } as const;
+export const NAV_CTA = { label: "Contacto", href: "/contacto" } as const;

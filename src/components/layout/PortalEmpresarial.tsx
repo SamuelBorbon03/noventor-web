@@ -1,15 +1,21 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { cn } from "@/lib/cn";
 import {
   type AuthState,
   mockAuthenticate,
   mockRequestPasswordReset,
   mockVerifyCode,
+  buildSessionFromEmail,
+  saveSession,
+  loadSession,
+  clearSession,
 } from "@/lib/noventor-auth";
 
 export function PortalEmpresarial() {
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [auth, setAuth] = useState<AuthState>({ kind: "idle" });
   const [email, setEmail] = useState("");
@@ -21,6 +27,21 @@ export function PortalEmpresarial() {
   const [recoveryRole, setRecoveryRole] = useState("");
   const [recoveryCode, setRecoveryCode] = useState("");
   const containerRef = useRef<HTMLDivElement>(null);
+
+  // Hidrata sesión persistida en localStorage (post-mount para evitar mismatch SSR).
+  useEffect(() => {
+    const session = loadSession();
+    if (session) {
+      setAuth({
+        kind: "authenticated",
+        user: {
+          name: session.user.name,
+          email: session.user.email,
+          org: session.organization.name,
+        },
+      });
+    }
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -57,7 +78,22 @@ export function PortalEmpresarial() {
         setAuth({ kind: "error", message: "invalid" });
         return;
       }
-      setAuth({ kind: "authenticated", user: result.user });
+      // Persiste sesión completa (usuario + organización + roles) y navega
+      // directo al portal — el dropdown autenticado queda solo para cuando
+      // el usuario ya logueado vuelve a la web pública.
+      const session = buildSessionFromEmail(result.user.email);
+      if (session) saveSession(session);
+      setAuth({
+        kind: "authenticated",
+        user: {
+          ...result.user,
+          // Usa el nombre real de la organización desde el seed, no el slug
+          // derivado del dominio (que se ve feo: "Colegiosanjose" vs "Colegio San José").
+          org: session?.organization.name ?? result.user.org,
+        },
+      });
+      setOpen(false);
+      router.push("/portal");
     }, 900);
   };
 
@@ -113,10 +149,16 @@ export function PortalEmpresarial() {
   };
 
   const handleLogout = () => {
+    clearSession();
     setAuth({ kind: "idle" });
     setEmail("");
     setPassword("");
     resetRecoveryFields();
+  };
+
+  const handleGoToPortal = () => {
+    setOpen(false);
+    router.push("/portal");
   };
 
   const goToRecovery = () => {
@@ -196,10 +238,14 @@ export function PortalEmpresarial() {
                 </div>
               </div>
 
-              <a href="#" onClick={(e) => e.preventDefault()} className="group flex items-center justify-between w-full px-4 py-3 rounded-[6px] bg-gold-gradient text-obsidian font-semibold text-small tracking-wide hover:brightness-105 transition">
+              <button
+                type="button"
+                onClick={handleGoToPortal}
+                className="group flex items-center justify-between w-full px-4 py-3 rounded-[6px] bg-gold-gradient text-obsidian font-semibold text-small tracking-wide hover:brightness-105 transition"
+              >
                 <span>Ir al portal de {auth.user.org}</span>
                 <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
-              </a>
+              </button>
 
               <div className="mt-5 pt-5 border-t border-border-soft space-y-2">
                 <button type="button" onClick={(e) => e.preventDefault()} className="block w-full text-left text-small text-ivory/80 hover:text-gold transition-colors py-1">

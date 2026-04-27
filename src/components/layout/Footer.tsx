@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { NAV_LINKS } from "./nav-config";
@@ -9,7 +12,11 @@ import { NAV_LINKS } from "./nav-config";
  * (ver memoria project_web_hyperlinks_pending).
  */
 export function Footer() {
+  const pathname = usePathname();
   const currentYear = new Date().getFullYear();
+
+  // El Portal Empresarial tiene chrome propio; no mostramos footer público ahí.
+  if (pathname.startsWith("/admin")) return null;
 
   return (
     <footer className="border-t border-border-soft bg-obsidian">
@@ -18,10 +25,10 @@ export function Footer() {
         <div className="py-14 border-b border-border-soft">
           <Wordmark tone="ivory" size="md" withSymbol />
           <p className="mt-5 text-body-l text-ivory/75 max-w-[520px] leading-relaxed">
-            Existimos para convertir problemáticas complejas en progreso tangible.
+            Diseñamos herramientas tecnológicas para organizaciones que quieren crecer. Hoy en educación. Mañana en cada sector que lo necesite.
           </p>
           <p className="mt-4 text-caption uppercase tracking-[0.22em] text-gold">
-            Progreso · Investigación · Solución
+            Tecnología · Progreso · Impacto
           </p>
         </div>
 
@@ -44,32 +51,34 @@ export function Footer() {
                 </li>
               ))}
               <li>
-                <Link href="/soporte" className="text-small text-ivory/75 hover:text-gold transition-colors">
-                  Soporte
+                <Link href="/contacto" className="text-small text-ivory/75 hover:text-gold transition-colors">
+                  Contacto
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Col 2 · Marcas */}
+          {/* Col 2 · Herramientas */}
           <div>
-            <div className="text-caption uppercase tracking-[0.22em] text-ivory/50 mb-5">Marcas</div>
+            <div className="text-caption uppercase tracking-[0.22em] text-ivory/50 mb-5">Herramientas</div>
             <ul className="space-y-2.5">
               <li>
                 <a
-                  href="#"
+                  href={process.env.NEXT_PUBLIC_AULENTRA_URL ?? "http://localhost:3001"}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-small text-ivory/75 hover:text-gold transition-colors"
                 >
                   Aulentra
                   <span aria-hidden="true" className="text-ivory/45">↗</span>
                 </a>
                 <p className="mt-1 text-caption text-ivory/40 tracking-[0.08em] uppercase">
-                  Sistema operativo académico
+                  Plataforma educativa
                 </p>
               </li>
             </ul>
             <p className="mt-6 text-small text-ivory/45 italic max-w-[260px] leading-relaxed">
-              Nuevas marcas cuando la investigación lo justifique.
+              Nuevas herramientas cuando los problemas lo justifiquen.
             </p>
           </div>
 

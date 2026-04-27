@@ -127,6 +127,12 @@ h1, h2, h3, h4, h5, h6 {
   animation: fade-in-up 320ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Fade-in sin translación — usado en transiciones entre pasos del login admin */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
 /* Page transition — entrada al cambiar de ruta (alta visibilidad) */
 @keyframes page-enter {
   0%   { opacity: 0; transform: translateY(48px) scale(0.94); filter: blur(8px); }
@@ -153,6 +159,7 @@ h1, h2, h3, h4, h5, h6 {
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-in-up,
   .animate-page-enter { animation: none; }
+  *[class*="animate-[fade-in"] { animation: none !important; }
   .hover-lift { transition: none; }
   .hover-lift:hover { transform: none; }
 }

@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { NAV_LINKS, NAV_CTA } from "./nav-config";
-import { MobileLoginPanel } from "./MobileLoginPanel";
 
 /**
  * MobileNav — botón hamburger + card flotante premium.
@@ -139,7 +138,12 @@ export function MobileNav() {
             </div>
 
             <div className="px-5 pb-5">
-              <MobileLoginPanel />
+              <a
+                href="/contacto"
+                className="flex items-center justify-center w-full px-5 py-3 rounded-[6px] border border-gold/40 text-gold font-medium text-small tracking-wide hover:bg-gold/5 transition-colors"
+              >
+                Contacto
+              </a>
             </div>
           </div>
         </div>

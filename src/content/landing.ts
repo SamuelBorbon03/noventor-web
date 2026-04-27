@@ -1,157 +1,108 @@
-// URL del sitio Aulentra — env var con fallback a dev local.
-// Cuando se defina URL de producción, sobrescribir con NEXT_PUBLIC_AULENTRA_URL.
 const AULENTRA_URL =
   process.env.NEXT_PUBLIC_AULENTRA_URL ?? "http://localhost:3001";
 
 /**
- * Home (/) de Noventor — contenido "abrebocas".
+ * Landing Noventor — rediseño institucional (2026-04-24).
  *
- * La home es un resumen que genera apropiación con la marca e invita a
- * profundizar en las páginas interiores. NO duplica el contenido completo
- * de /enfoque, /impacto, /soluciones, /nosotros — solo muestra la esencia
- * y linkea a la ruta correspondiente.
- *
- * Todo el copy viene de fuentes oficiales (hero, manifiesto, pilares, ciclo,
- * sector activo, CTA, firma) — ninguna propuesta provisional en este archivo.
+ * Reposicionamiento: de "empresa que vende software" a "holding que construye sistemas".
+ * Copy sobrio y ejecutivo, sin marketing. Tesis central: sistemas, no herramientas.
  */
-
 export const landing = {
-  meta: {
-    brand: "Noventor",
-    concept: "Progreso, investigación y solución.",
-    slogan: "Transformamos problemáticas reales en soluciones de alto impacto.",
-  },
-
-  // — Hero (de identidad institucional + 02-copy/01-hero.md)
   hero: {
-    eyebrow: "Progreso · Investigación · Solución",
-    headline: "Transformamos problemáticas reales en soluciones de alto impacto.",
+    eyebrow: "Holding tecnológico",
+    headline: "Construimos sistemas. No herramientas.",
     subtitle:
-      "Noventor investiga las problemáticas que frenan el progreso de empresas y sectores. Las comprende. Las transforma en soluciones estratégicas y tecnológicas que generen resultados sostenibles.",
-    ctaPrimary:   { label: "Conoce nuestro enfoque", href: "/enfoque" },
-    ctaSecondary: { label: "Hablemos",               href: "#cta-form" }, // scroll al form de contacto (home)
+      "Noventor diseña y opera la infraestructura sobre la que distintos sectores trabajan. Cada sistema nace de una necesidad real, no de una oportunidad de mercado.",
+    ctaPrimary: { label: "Explorar herramientas", href: "/herramientas" },
+    ctaSecondary: { label: "Hablar con nosotros", href: "/contacto" },
+    // Tagline contextual que acompaña el visual del ecosistema (lado derecho)
+    ecosystemTagline: "Un sistema central. Múltiples soluciones.",
   },
 
-  // — Statement editorial bajo los CTAs del hero (columna izquierda).
-  // Versión "una sola promesa" — la usamos como feature quote en serif
-  // italic. Acompaña psicológicamente al form: el visitante duda si
-  // llenarlo y lee al lado el principio que define la relación.
-  heroPromesa: {
-    eyebrow: "Antes de conversar",
-    body: "Tu parte es traer el problema. La nuestra, comprenderlo.",
+  herramientas: {
+    eyebrow: "Nuestras herramientas",
+    headline: "Investigación antes que mercado.",
+    subtitle:
+      "Cada herramienta nace de una investigación real, no de una oportunidad de mercado.",
+    tools: [
+      {
+        status: "active" as const,
+        sector: "Educación",
+        name: "Aulentra",
+        tagline: "Sistema operativo académico para instituciones y formadores.",
+        description:
+          "Gestión académica, seguimiento, comunicación y analítica dentro de una misma infraestructura institucional.",
+        href: AULENTRA_URL,
+        cta: "Conocer Aulentra",
+      },
+      {
+        status: "soon" as const,
+        sector: "En investigación",
+        name: "Próximamente",
+        tagline: "Una nueva necesidad. Un nuevo sistema.",
+        description:
+          "Noventor investiga continuamente nuevas problemáticas. Cuando el sistema esté listo, lo conocerás aquí.",
+        href: null,
+        cta: null,
+      },
+      {
+        status: "soon" as const,
+        sector: "En investigación",
+        name: "Próximamente",
+        tagline: "El ecosistema crece cuando el problema lo justifica.",
+        description:
+          "No construimos sistemas por construirlos. Cada solución nace de una investigación estructural.",
+        href: null,
+        cta: null,
+      },
+    ],
+    link: { label: "Ver todas las herramientas", href: "/herramientas" },
   },
 
-  // — Form de contacto B2B (en el hero, lado derecho)
-  // Versión "lead capture" — solo identidad. Tres campos editoriales
-  // (tamaño organización, mensaje libre y adjunto) están guardados en
-  // memoria para discutir con el socio antes de reactivarlos.
-  heroForm: {
-    eyebrow: "Inicia una conversación",
-    headline: "Déjanos tus datos y conversemos.",
-    helper:
-      "Respondemos en menos de 48h con preguntas concretas. No con una plantilla.",
-    submit: "Iniciar conversación",
-    microcopy:
-      "Tu información solo se usa para esta conversación. Nada de marketing automatizado.",
-  },
-
-  // — Manifiesto (de 02-copy/02-problema.md + 02-copy/03-enfoque.md)
-  manifiesto: {
-    eyebrow: "Nuestra premisa",
-    headline: "El problema no es la falta de herramientas. Es la falta de comprensión.",
-    quote: "No empezamos por la solución. Empezamos por el problema.",
-    link: { label: "Conoce nuestro enfoque", href: "/enfoque" },
-  },
-
-  // — Tres pilares (compacto · de 02-copy/03-enfoque.md)
-  pilares: {
-    eyebrow: "Los tres pilares",
-    headline: "Tres pilares. Sin jerarquía.",
+  porQue: {
+    eyebrow: "Por qué Noventor",
+    headline: "Tres principios. Sin excepciones.",
     items: [
-      { label: "Progreso",      meaning: "La dirección de todo lo que hacemos." },
-      { label: "Investigación", meaning: "El método que nos distingue." },
-      { label: "Solución",      meaning: "El resultado que entregamos." },
-    ],
-    link: { label: "Explora los tres pilares", href: "/enfoque" },
-  },
-
-  // — Ciclo (timeline compacta · de 02-copy/04-como-trabaja.md)
-  // Cada fase tiene `brief` (1 línea siempre visible bajo el título) y
-  // `body` (descripción completa que aparece al hacer click en la fase).
-  ciclo: {
-    eyebrow: "Cómo trabajamos",
-    headline: "Seis fases, un ciclo.",
-    helper: "Click en cualquier fase para ver el detalle.",
-    steps: [
       {
-        n: "01",
-        title: "Observar",
-        brief: "Buscamos la fricción real.",
-        body:
-          "Analizamos el sector. Identificamos patrones, fricciones, puntos de quiebre. Buscamos problemáticas reales, no oportunidades de negocio.",
+        icon: "integration",
+        title: "Integración estructural",
+        body: "Los sistemas de Noventor no se conectan entre sí. Comparten una misma base desde su diseño. Nada se fuerza. Nada vive aislado.",
       },
       {
-        n: "02",
-        title: "Investigar",
-        brief: "Comprender antes de actuar.",
-        body:
-          "Profundizamos en la problemática. Contexto, variables, restricciones, intentos previos. No avanzamos hasta comprender.",
+        icon: "support",
+        title: "Acompañamiento directo",
+        body: "No un ticket de soporte. Una persona que conoce tu caso. Cada organización trabaja con el equipo que construyó lo que usa.",
       },
       {
-        n: "03",
-        title: "Diagnosticar",
-        brief: "Causa, no síntoma.",
-        body:
-          "Separamos síntomas de causas. Definimos con precisión qué necesita cambiar y por qué. El diagnóstico determina todo lo que sigue.",
-      },
-      {
-        n: "04",
-        title: "Diseñar",
-        brief: "Adaptado al problema, no a la moda.",
-        body:
-          "Creamos la solución. Estratégica cuando el problema es de enfoque. Tecnológica cuando requiere escala. Siempre adaptada al contexto real.",
-      },
-      {
-        n: "05",
-        title: "Ejecutar",
-        brief: "Donde otros paran, empezamos.",
-        body:
-          "Construimos. Implementamos. No entregamos un plan — entregamos una solución funcionando. Donde la mayoría falla, Noventor empieza lo importante.",
-      },
-      {
-        n: "06",
-        title: "Verificar",
-        brief: "Sin medición, no hay impacto.",
-        body:
-          "¿El problema se resolvió? ¿El impacto es medible? Si la respuesta es no, el ciclo continúa. No declaramos victoria hasta que el progreso sea verificable.",
+        icon: "scale",
+        title: "Escala multisector",
+        body: "Construidos para crecer sin cambiar de plataforma. Desde una organización hasta miles, en múltiples sectores.",
       },
     ],
-    link: { label: "Ver el proceso completo", href: "/enfoque" },
   },
 
-  // — Área de impacto destacada · Aulentra (compacto · de 05-areas-de-impacto.md)
-  impacto: {
-    eyebrow: "Donde actuamos",
-    headline: "Donde hay problemática real, hay transformación.",
-    sector: {
-      label: "Sector activo",
-      name: "Educación",
-      brandName: "Aulentra",
-      brandTagline: "Sistema operativo académico",
-      pitch:
-        "Un sistema operativo académico que organiza la operación completa de una institución educativa: estructura, personas, operación, horarios y visibilidad.",
-      cta: { label: "Conocer Aulentra", href: AULENTRA_URL }, // env: NEXT_PUBLIC_AULENTRA_URL
-    },
-    link: { label: "Ver todas las áreas de impacto", href: "/impacto" },
+  nosotros: {
+    eyebrow: "Quiénes somos",
+    headline: "Noventor no nace como empresa. Nace como una forma de construir.",
+    body: "Detrás del sistema hay dos personas con una convicción compartida: los problemas reales merecen infraestructura que los sostenga con la profundidad que exigen. No plantillas. No software genérico. Sistemas diseñados para su propósito.",
+    link: { label: "Conocer el equipo", href: "/nosotros" },
   },
 
-  // — CTA final (de 02-copy/08-cta.md + documento-maestro § 3)
   cta: {
-    eyebrow: "Hablemos",
-    headline: "¿Tienes una problemática que frena tu progreso?",
+    eyebrow: "Nuestra forma de trabajar",
+    headlineLines: [
+      "Las organizaciones no necesitan más herramientas.",
+      "Necesitan sistemas que funcionen.",
+    ],
+    emphasis: "Noventor construye esos sistemas.",
     subtitle:
-      "Noventor no empieza con una propuesta comercial. Empieza por entender tu problema. Si hay una problemática real que necesita solución, conversemos.",
-    ctaPrimary: { label: "Hablemos", href: "#cta-form" }, // scroll al form de contacto (home)
-    signature: "Existimos para convertir problemáticas complejas en progreso tangible.",
+      "Empieza conociendo Aulentra, el primer sistema en operación del ecosistema Noventor.",
+    tool: {
+      status: "Sector activo · Educación",
+      name: "Aulentra",
+      tagline: "Sistema operativo académico",
+      cta: { label: "Conocer Aulentra →", href: AULENTRA_URL },
+    },
+    secondary: { label: "Hablar con nosotros", href: "/contacto" },
   },
 } as const;

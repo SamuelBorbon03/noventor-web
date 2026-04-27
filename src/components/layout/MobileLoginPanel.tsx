@@ -1,15 +1,21 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { cn } from "@/lib/cn";
 import {
   type AuthState,
   mockAuthenticate,
   mockRequestPasswordReset,
   mockVerifyCode,
+  buildSessionFromEmail,
+  saveSession,
+  loadSession,
+  clearSession,
 } from "@/lib/noventor-auth";
 
 export function MobileLoginPanel() {
+  const router = useRouter();
   const [auth, setAuth] = useState<AuthState>({ kind: "idle" });
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -18,6 +24,21 @@ export function MobileLoginPanel() {
   const [recoveryOrg, setRecoveryOrg] = useState("");
   const [recoveryRole, setRecoveryRole] = useState("");
   const [recoveryCode, setRecoveryCode] = useState("");
+
+  // Hidrata sesión desde localStorage tras el mount (evita hydration mismatch).
+  useEffect(() => {
+    const session = loadSession();
+    if (session) {
+      setAuth({
+        kind: "authenticated",
+        user: {
+          name: session.user.name,
+          email: session.user.email,
+          org: session.organization.name,
+        },
+      });
+    }
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,7 +51,14 @@ export function MobileLoginPanel() {
       const result = mockAuthenticate(email);
       if (!result.ok) { setAuth({ kind: "error", message: result.reason }); return; }
       if (password.length < 4) { setAuth({ kind: "error", message: "invalid" }); return; }
-      setAuth({ kind: "authenticated", user: result.user });
+      // Persiste + navega directo al portal tras el login.
+      const session = buildSessionFromEmail(result.user.email);
+      if (session) saveSession(session);
+      setAuth({
+        kind: "authenticated",
+        user: { ...result.user, org: session?.organization.name ?? result.user.org },
+      });
+      router.push("/portal");
     }, 900);
   };
 
@@ -65,7 +93,12 @@ export function MobileLoginPanel() {
   };
 
   const handleLogout = () => {
+    clearSession();
     setAuth({ kind: "idle" }); setEmail(""); setPassword(""); resetRecoveryFields();
+  };
+
+  const handleGoToPortal = () => {
+    router.push("/portal");
   };
 
   const isAuthenticated = auth.kind === "authenticated";
@@ -115,10 +148,14 @@ export function MobileLoginPanel() {
               </div>
             </div>
 
-            <a href="#" onClick={(e) => e.preventDefault()} className="group flex items-center justify-between w-full px-4 py-3 rounded-[6px] bg-gold-gradient text-obsidian font-semibold text-small">
+            <button
+              type="button"
+              onClick={handleGoToPortal}
+              className="group flex items-center justify-between w-full px-4 py-3 rounded-[6px] bg-gold-gradient text-obsidian font-semibold text-small"
+            >
               <span>Ir al portal de {auth.user.org}</span>
               <span>→</span>
-            </a>
+            </button>
 
             <button type="button" onClick={handleLogout} className="mt-4 block w-full text-left text-small text-ivory/60 hover:text-ivory py-1">
               Cerrar sesión
