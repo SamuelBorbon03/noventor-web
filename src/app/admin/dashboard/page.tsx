@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { KpiCard } from "@/components/admin/KpiCard";
 import { RevenueLineChart } from "@/components/admin/RevenueLineChart";
@@ -86,7 +87,7 @@ export default function AdminDashboardPage() {
 
         {/* Atajos rápidos */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <a
+          <Link
             href="/admin/herramientas"
             className="group rounded-card border border-border-soft bg-surface-elevated/40 p-5 hover:border-gold/30 transition-all"
           >
@@ -99,8 +100,8 @@ export default function AdminDashboardPage() {
             <div className="mt-2 text-small text-ivory/55">
               Aulentra · suscripciones, ingresos, estado técnico y capacidad operativa.
             </div>
-          </a>
-          <a
+          </Link>
+          <Link
             href="/admin/finanzas"
             className="group rounded-card border border-border-soft bg-surface-elevated/40 p-5 hover:border-gold/30 transition-all"
           >
@@ -113,7 +114,7 @@ export default function AdminDashboardPage() {
             <div className="mt-2 text-small text-ivory/55">
               Ingresos, egresos, facturación pendiente y vencimientos del mes.
             </div>
-          </a>
+          </Link>
         </div>
       </div>
     </AdminShell>

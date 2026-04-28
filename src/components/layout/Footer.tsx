@@ -15,7 +15,7 @@ export function Footer() {
   const pathname = usePathname();
   const currentYear = new Date().getFullYear();
 
-  // El Portal Empresarial tiene chrome propio; no mostramos footer público ahí.
+  // El panel /admin tiene chrome propio (AdminShell); no mostramos footer público ahí.
   if (pathname.startsWith("/admin")) return null;
 
   return (

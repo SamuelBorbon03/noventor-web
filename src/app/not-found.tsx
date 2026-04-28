@@ -6,7 +6,7 @@ import { Reveal } from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
   title: "Página no encontrada — Noventor",
-  description: "Esta ruta no existe. Volvamos al inicio o pasemos a soporte.",
+  description: "Esta ruta no existe. Volvamos al inicio o pasemos a contacto.",
 };
 
 /**
@@ -35,14 +35,14 @@ export default function NotFound() {
         <Reveal delay={160}>
           <p className="mt-10 text-body-l text-ivory/75 max-w-[560px]">
             Pero seguimos aquí para resolver lo que sí necesitas. Si llegaste
-            siguiendo un enlace roto, vuelve al inicio o pasa a soporte y te
+            siguiendo un enlace roto, vuelve al inicio o háblanos directo y te
             damos un próximo paso concreto.
           </p>
         </Reveal>
 
         <Reveal delay={240} className="mt-10 flex flex-wrap gap-4">
           <Button href="/" variant="primary">Volver al inicio</Button>
-          <Button href="/soporte" variant="secondary">Solicitar soporte</Button>
+          <Button href="/contacto" variant="secondary">Hablar con nosotros</Button>
         </Reveal>
 
         <Reveal delay={320} className="mt-14 h-px w-28 bg-gold-gradient" />

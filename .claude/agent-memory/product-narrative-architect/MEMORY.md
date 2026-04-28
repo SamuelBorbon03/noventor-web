@@ -1,0 +1,4 @@
+- [Auditoría inicial · baseline 2026-04-27](project_baseline_audit_2026-04-27.md) — PDF entregado en /Auditorias/; Ola 01 (cierre arquitectura) cerrada por Sprint A; rutas huérfanas Noventor ya consolidadas
+- [Inventario rutas vivas](reference_arquitectura_actual_webs.md) — mapa observado al 2026-04-27 de las rutas públicas; OJO: las 4 huérfanas Noventor ya fueron eliminadas
+- [Propuestas post-Sprint B · 2026-04-27](project_propuestas_post_sprintB_2026-04-27.md) — re-arquitectura nav Aulentra (NAV-A vs NAV-B) + 12 propuestas top-tier + 5 decisiones bloqueantes para Sprint C
+- [Material recuperable /02-copy/](reference_material_recuperable_02-copy.md) — triada conceptual + sección Problema + roles inglés NO llegaron a producción; alta prioridad de recuperación

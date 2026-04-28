@@ -2,8 +2,8 @@ import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { Reveal } from "@/components/ui/Reveal";
-import Link from "next/link";
 import Image from "next/image";
+import { herramientas } from "@/content/herramientas";
 
 const AULENTRA_URL = process.env.NEXT_PUBLIC_AULENTRA_URL ?? "http://localhost:3001";
 
@@ -24,6 +24,34 @@ export default function HerramientasPage() {
             No construimos software por construirlo. Construimos soluciones porque los problemas lo exigen.
           </p>
         </Reveal>
+      </SectionWrapper>
+
+      {/* MODELO Noventor → Marca (migrado desde /soluciones · Sprint A) */}
+      <SectionWrapper tone="dark" spacing="lg" className="border-t border-border-soft">
+        <Reveal><Badge tone="neutral">{herramientas.modeloMarca.eyebrow}</Badge></Reveal>
+        <Reveal delay={80}>
+          <h2 className="mt-6 text-h1 text-ivory font-bold max-w-[780px]">
+            {herramientas.modeloMarca.headline}
+          </h2>
+        </Reveal>
+        <Reveal delay={160}>
+          <p className="mt-5 text-body-l text-ivory/70 max-w-[680px] leading-relaxed">
+            {herramientas.modeloMarca.subtitle}
+          </p>
+        </Reveal>
+
+        <div className="mt-10 grid md:grid-cols-5 gap-4 md:gap-3">
+          {herramientas.modeloMarca.pasos.map((paso, i) => (
+            <Reveal key={i} delay={i * 80}>
+              <div className="pt-4 border-t border-gold/40">
+                <div className="font-mono text-caption text-gold tracking-wider mb-2">
+                  {String(i + 1).padStart(2, "0")}
+                </div>
+                <p className="text-small text-ivory leading-relaxed">{paso}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </SectionWrapper>
 
       {/* AULENTRA — herramienta activa */}
@@ -90,9 +118,6 @@ export default function HerramientasPage() {
                 <Button href={AULENTRA_URL} variant="primary">
                   Conocer Aulentra
                 </Button>
-                <Button href="/herramientas/aulentra" variant="secondary">
-                  Ver la plataforma
-                </Button>
               </div>
             </div>
           </Reveal>
@@ -143,11 +168,6 @@ export default function HerramientasPage() {
                     <div className="text-small font-medium text-ivory/75">{item.value}</div>
                   </div>
                 ))}
-              </div>
-              <div className="mt-4 pt-4 border-t border-border-soft text-center">
-                <Link href="/herramientas/aulentra" className="text-small text-gold hover:text-gold-deep transition-colors">
-                  Ver capturas de la plataforma →
-                </Link>
               </div>
             </div>
           </Reveal>

@@ -3,6 +3,16 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import {
+  LayoutDashboard,
+  Wrench,
+  DollarSign,
+  Inbox,
+  Handshake,
+  FileText,
+  Settings,
+  type LucideIcon,
+} from "lucide-react";
 import { cn } from "@/lib/cn";
 
 /**
@@ -11,27 +21,32 @@ import { cn } from "@/lib/cn";
  * Las 7 secciones definidas en el wireframe. Las 3 primeras (Dashboard,
  * Herramientas, Finanzas) son scope v1; las 4 restantes se dejan listadas
  * pero marcadas como "próximamente" visualmente (opacity + tooltip).
+ *
+ * Sprint B-2 · 2026-04-27 — sustitución de glifos unicode por lucide-react
+ * (size 18, strokeWidth 1.5, color heredado del wrapper).
  */
 
 type AdminNavItem = {
   label: string;
   href: string;
-  icon: string;
+  icon: LucideIcon;
   disabled?: boolean;
 };
 
 const NAV_PRIMARY: AdminNavItem[] = [
-  { label: "Dashboard",    href: "/admin/dashboard",   icon: "◧" },
-  { label: "Herramientas", href: "/admin/herramientas", icon: "◨" },
-  { label: "Finanzas",     href: "/admin/finanzas",     icon: "$" },
+  { label: "Dashboard",    href: "/admin/dashboard",   icon: LayoutDashboard },
+  { label: "Herramientas", href: "/admin/herramientas", icon: Wrench },
+  { label: "Finanzas",     href: "/admin/finanzas",     icon: DollarSign },
 ];
 
 const NAV_SECONDARY: AdminNavItem[] = [
-  { label: "Bandeja",              href: "/admin/bandeja",       icon: "✉" },
-  { label: "Alianzas & Inversión", href: "/admin/alianzas",      icon: "◈" },
-  { label: "Documentos",           href: "/admin/documentos",    icon: "▤" },
-  { label: "Configuración",        href: "/admin/configuracion", icon: "⚙" },
+  { label: "Bandeja",              href: "/admin/bandeja",       icon: Inbox },
+  { label: "Alianzas & Inversión", href: "/admin/alianzas",      icon: Handshake },
+  { label: "Documentos",           href: "/admin/documentos",    icon: FileText },
+  { label: "Configuración",        href: "/admin/configuracion", icon: Settings },
 ];
+
+const ICON_PROPS = { size: 18, strokeWidth: 1.5 } as const;
 
 export function AdminSidebar() {
   const pathname = usePathname();
@@ -91,6 +106,7 @@ function NavGroup({
       </div>
       <ul className="space-y-1">
         {items.map((item) => {
+          const Icon = item.icon;
           const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
           if (item.disabled) {
             return (
@@ -100,7 +116,9 @@ function NavGroup({
                   title="Próximamente"
                 >
                   <span className="flex items-center gap-3">
-                    <span className="w-5 text-center text-ivory/25">{item.icon}</span>
+                    <span className="w-5 inline-flex justify-center text-ivory/25">
+                      <Icon {...ICON_PROPS} />
+                    </span>
                     <span>{item.label}</span>
                   </span>
                   <span className="text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-surface-hover text-ivory/30 border border-border-soft">
@@ -125,8 +143,13 @@ function NavGroup({
                 {active && (
                   <span className="absolute left-0 top-2 bottom-2 w-[2px] rounded-r-full bg-gold" />
                 )}
-                <span className={cn("w-5 text-center", active ? "text-gold" : "text-ivory/40")}>
-                  {item.icon}
+                <span
+                  className={cn(
+                    "w-5 inline-flex justify-center",
+                    active ? "text-gold" : "text-ivory/40"
+                  )}
+                >
+                  <Icon {...ICON_PROPS} />
                 </span>
                 <span className="font-medium">{item.label}</span>
               </Link>

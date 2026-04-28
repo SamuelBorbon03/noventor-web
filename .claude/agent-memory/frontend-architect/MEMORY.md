@@ -1,0 +1,11 @@
+- [Auditoría inicial 2026-04-27](audit_2026-04-27.md) — primer baseline arquitectónico de ambas webs; lente Senior FE + Architect; entregable en Pagina Web/Auditorias/
+- [Repos paralelos sin núcleo compartido](project_repos_paralelos.md) — primitivas duplicadas, Tailwind config espejado; recomendación pnpm workspaces + packages/ui
+- [Capa mock como boundary intencional](project_mock_layer_design.md) — localStorage es target permanente hasta orden contraria; cada *-auth.ts y *-mock-store.ts es reemplazable quirúrgicamente
+- [Tres shells post-login](project_postlogin_shells.md) — /admin vivo + /portal descontinuado + /mi-espacio apagado con flag; código zombi pendiente de borrar
+- [Login monolíticos UserMenu / PortalEmpresarial](project_login_monolithic.md) — 600+ líneas cada uno mezclando estado/UI/persistencia; bloquean rediseño
+- [Tres sesiones Aulentra coexisten](project_aulentra_three_sessions.md) — SUPERSEDED por Sprint A-bis 2026-04-27: ahora solo aulentra-login.ts vive
+- [Sprint A-bis · Auth Aulentra ENTREGADO](project_sprint_a_bis_shipped.md) — 2026-04-27: 3 huérfanos eliminados, aulentra-login.ts única fuente, 2 keys localStorage activas + 1 form independiente
+- [Patrón de páginas SSR + content/](feedback_pages_pattern.md) — server components + content/X.ts as const; intencional, mantener
+- [Sprint A · Cleanup ENTREGADO](project_sprint_a_shipped.md) — 2026-04-27: portal/mi-espacio/UserMenu/4 huérfanos eliminados, redirects 301, /solicitar-acceso form mock, ciclo 6 fases en /nosotros, modelo Marca en /herramientas
+- [Sprint B-2 · Specs Designer ENTREGADO](project_sprint_b2_shipped.md) — 2026-04-27: mockups Aulentra eliminados, Editorial Narrative cierre home, watermark Provisional, Lucide AdminSidebar, /acceso guard, PNG transparent Noventor, CONTACT_EMAIL centralizado, PendingLink primitive
+- [Propuestas top-tier post-Sprint B 2026-04-27](project_propuestas_2026-04-27.md) — gaps técnicos cuantificados + 14 propuestas arquitectónicas + hoja de ruta C-1→C-5 (72h); entregable en Pagina Web/Auditorias/

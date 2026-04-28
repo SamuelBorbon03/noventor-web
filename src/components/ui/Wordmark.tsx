@@ -31,25 +31,24 @@ const symbolSizes: Record<"sm" | "md" | "lg", number> = {
 };
 
 /**
- * NoventorSymbol — isotipo PREMIUM del brand kit exacto aprobado.
- * Usa el PNG oficial `noventor_isotipo_dark.png` (N con bevels y gradiente).
+ * NoventorSymbol — isotipo PREMIUM del brand kit (PNG con alpha real).
  *
- * Truco de integración: el PNG tiene su propio fondo obsidiana ligeramente
- * diferente al body. Aplicamos `mix-blend-mode: lighten` para que el fondo
- * del PNG se fusione con el del body y el parche rectangular desaparezca,
- * dejando solo la N dorada flotando sobre el obsidiana real.
+ * Sprint B-2 · 2026-04-27 — migración de `noventor_isotipo_dark.png` (con
+ * fondo obsidiana propio + truco mix-blend-mode) a la versión transparent.
+ * Elimina dependencia de blend modes y permite usar el isotipo sobre
+ * cualquier surface sin parches rectangulares. `translate-y-[1px]` corrige
+ * la baseline óptica respecto al wordmark de texto.
  */
 function NoventorSymbol({ size }: { size: number }) {
   return (
     <Image
-      src="/brand/noventor_isotipo_dark.png"
+      src="/brand/noventor_isotipo_transparent.png"
       alt="Isotipo Noventor"
       width={size}
       height={size}
       priority
       draggable={false}
-      className="shrink-0 select-none"
-      style={{ mixBlendMode: "lighten" }}
+      className="shrink-0 select-none translate-y-[1px]"
     />
   );
 }

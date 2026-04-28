@@ -30,10 +30,9 @@ export function Header() {
     };
   }, []);
 
-  // El Portal Empresarial tiene su propio chrome (topbar + sidebar).
-  // Ocultamos el Header público en cualquier ruta bajo /portal.
-  // Nota: el early return DEBE ir después de todos los hooks para no violar
-  // las rules of hooks de React (causaría "Rendered fewer hooks than expected").
+  // El panel /admin tiene su propio chrome (AdminShell). Ocultamos el Header
+  // público en cualquier ruta bajo /admin. El early return DEBE ir después de
+  // todos los hooks para no violar las rules of hooks de React.
   if (pathname.startsWith("/admin")) return null;
 
   return (

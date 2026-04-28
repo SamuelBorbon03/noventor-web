@@ -1,0 +1,6 @@
+- [Limitación de despacho](feedback_dispatch_limitation.md) — orchestrator no puede invocar sub-agentes; entrega briefs y devuelve control a Claude Code main; patrón 2-invocaciones (planificar → integrar)
+- [Inventario auditoría inicial](reference_audit_inventory_2026-04-27.md) — rutas y formatos de los 4 entregables iniciales; pdftotext disponible para PDFs sin HTML companion
+- [Brief auditoría que funcionó](feedback_audit_brief_pattern.md) — lente declarada + permiso de redirección + deuda declarada + ubicación-impacto-solución (rigor obligatorio en QA)
+- [Hallazgos sistémicos auditoría inicial](project_audit_initial_findings_2026-04-27.md) — 9 patrones cruzados ≥2 lentes; base para próximos sprints; lista de decisiones pendientes de Samuel
+- [Encadenamiento de sprints autorizado](feedback_chained_dispatch_authorized.md) — Samuel autoriza pre-redactar briefs de fases siguientes para despacho automático; activos cuidados se nombran en cada brief; decisiones humanas solo donde no hay alternativa
+- [Bloque post-Sprint B 2026-04-27](project_post_sprint_b_block_2026-04-27.md) — auditoría profunda + propuestas top-tier en paralelo a 4 agentes; trigger nav Aulentra 5→2; QA con validación cruzada al final; outputs como propuestas, NO implementación

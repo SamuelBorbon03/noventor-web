@@ -1,0 +1,11 @@
+- [Patrón: Hex hardcoded fuera de tokens](pattern_hex_hardcoded.md) — colores brand inline en SVGs/gradients en >7 archivos, tokens del config no se respetan
+- [Patrón: hrefs "#" en footers](pattern_dead_hrefs_footers.md) — ambos footers tienen 3-5 dead links (legal + email) violando memoria web_hyperlinks_pending
+- [Patrón: Buttons primitives no se usan en forms críticos](pattern_button_primitives_diverge.md) — submits de login/contact bypassean Button primitive, divergen de visual home
+- [Patrón: Forms públicos sin states](pattern_forms_no_states.md) — ContactForm /soporte y /contacto Noventor sin loading/success/error; Aulentra /acceso sí los tiene
+- [Patrón: Pivotes dejan vestigios sin cleanup](pattern_pivot_residue.md) — comentarios obsoletos, archivos huérfanos, rutas duplicadas tras cada pivote documentado
+- [Patrón: Wordmark inconsistente Aulentra](pattern_wordmark_aulentra_inconsistent.md) — header usa SVG inline, todo lo demás PNG; viola regla de marca explícita
+- [Patrón: Estados de error en oro Noventor](pattern_error_color_gold.md) — login admin Noventor usa text-gold para errores, mata affordance crítica
+- [Patrón: Cache .next corrupto post-cleanup masivo](pattern_next_cache_corrupt_post_cleanup.md) — Sprint A 2026-04-27 deja dev server con webpack runtime apuntando a grafo eliminado, 500s progresivos sin reinicio limpio
+- [Patrón: Sprints cierran "verde" con altos pendientes](pattern_sprints_close_with_highs_pending.md) — 3 sprints sin agotar hallazgos altos preexistentes; emojis, dead links, SVG wordmark, errores en oro siguen vivos
+- [Patrón: Browser test mobile no se ejecuta](pattern_no_browser_test_in_sprint.md) — memoria exige 375-440px, ningún sprint cumple; hallazgos quedan sospechados sin verificar
+- [Patrón: Microcopy UX sin patrones documentados](pattern_microcopy_no_documented_patterns.md) — errores, espera, success divergen entre forms porque no hay docs/microcopy-patterns.md mantenido

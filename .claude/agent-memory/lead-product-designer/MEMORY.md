@@ -1,0 +1,8 @@
+- [Auditoría inicial 2026-04-27](audit_initial_2026-04-27.md) — entregada en markdown; hallazgos clave: tokens duplicados, magic numbers tipográficos, opacidades sin sistema, emojis y unicode como íconos
+- [Sistema de tokens Aulentra y Noventor](tokens_systems.md) — paletas, escalas tipo, easing, spacing y dónde se rompen
+- [Componentes faltantes del sistema](components_missing.md) — Input, Field, Spinner, Icon: no existen y se reimplementan inline
+- [Reglas innegociables Lead Product Designer](rules_designer.md) — magic numbers, emojis, unicode, opacidades arbitrarias; cuándo redirigir a otros agentes
+- [Patrones premium aprobados](patterns_approved.md) — login 5 fases Aulentra, hero P4 + capítulos, PageHero institucional, Wordmark con isotipo
+- [Sprint B-1 specs 2026-04-27](sprint_b1_specs_2026-04-27.md) — 7 specs entregadas a Frontend, decisiones clave: cierre home (3 opciones), watermark Provisional, rechazo migrar Wordmark a PNG, mapeos emoji/unicode → Lucide
+- [Auditoría propuestas 2026-04-27 post-Sprint B](audit_propuestas_2026-04-27.md) — 2da auditoría: 3 bugs críticos (nav /producto, headline duplicado, /contacto Noventor) + 4 paquetes A-D + 10 decisiones Samuel; problema sistémico creció post Sprint B
+- [Sprint B-2 specs 2026-04-27](sprint_b2_specs_2026-04-27.md) — 12 paquetes literales Aulentra-only (A1-A7 + B1-B7 + watermark + material recuperable); ~14-19h; ordenados por prioridad

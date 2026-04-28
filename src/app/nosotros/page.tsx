@@ -4,6 +4,7 @@ import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { Badge } from "@/components/ui/Badge";
 import { Reveal } from "@/components/ui/Reveal";
 import { Provisional } from "@/components/ui/Provisional";
+import { CycleSection } from "@/components/sections/CycleSection";
 import { nosotros } from "@/content/nosotros";
 
 export const metadata: Metadata = {
@@ -72,6 +73,25 @@ export default function NosotrosPage() {
             ))}
           </div>
         </div>
+      </SectionWrapper>
+
+      {/* ─── Ciclo · Cómo trabajamos (migrado desde /enfoque · Sprint A) ─── */}
+      <SectionWrapper id="ciclo" tone="dark" spacing="lg" className="border-t border-border-soft">
+        <Reveal><Badge tone="neutral">{nosotros.ciclo.eyebrow}</Badge></Reveal>
+        <Reveal delay={80}>
+          <h2 className="mt-6 text-h1 text-ivory font-bold max-w-[820px]">{nosotros.ciclo.headline}</h2>
+        </Reveal>
+        <Reveal delay={160}>
+          <p className="mt-5 text-body-l text-ivory/75 max-w-[760px]">{nosotros.ciclo.subtitle}</p>
+        </Reveal>
+
+        <div className="mt-12">
+          <CycleSection steps={nosotros.ciclo.steps} helper={nosotros.ciclo.helper} />
+        </div>
+
+        <Reveal delay={500} className="mt-10 max-w-[780px]">
+          <p className="text-body text-ivory/55 italic">{nosotros.ciclo.closer}</p>
+        </Reveal>
       </SectionWrapper>
 
       {/* ─── 7 valores ─── */}

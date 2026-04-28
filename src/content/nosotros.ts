@@ -129,6 +129,64 @@ export const nosotros = {
     ],
   },
 
+  // — Ciclo de 6 fases (origen: 02-copy/04-como-trabaja.md)
+  // Migrado desde /enfoque (Sprint A · 2026-04-27). El campo `brief` se deriva
+  // de la primera oración de `body` para alimentar el preview de cada fase.
+  ciclo: {
+    eyebrow: "Cómo trabajamos",
+    headline: "Un proceso diseñado para que los resultados no dependan del azar.",
+    subtitle:
+      "Cada solución de Noventor nace del mismo ciclo. No es un framework teórico — es cómo operamos en cada proyecto, en cada sector.",
+    helper:
+      "Toca cada fase para ver el detalle. Cada paso fundamenta al siguiente.",
+    closer:
+      "Este ciclo no es lineal ni rígido. Se adapta a cada contexto. Pero los principios no cambian: comprender antes de actuar, ejecutar con precisión, verificar el impacto.",
+    steps: [
+      {
+        n: "01",
+        title: "Observar",
+        brief: "Analizamos el sector. Identificamos patrones, fricciones, puntos de quiebre.",
+        body:
+          "Analizamos el sector. Identificamos patrones, fricciones, puntos de quiebre. Buscamos problemáticas reales, no oportunidades de negocio.",
+      },
+      {
+        n: "02",
+        title: "Investigar",
+        brief: "Profundizamos en la problemática.",
+        body:
+          "Profundizamos en la problemática. Contexto, variables, restricciones, intentos previos. No avanzamos hasta comprender.",
+      },
+      {
+        n: "03",
+        title: "Diagnosticar",
+        brief: "Separamos síntomas de causas.",
+        body:
+          "Separamos síntomas de causas. Definimos con precisión qué necesita cambiar y por qué. El diagnóstico determina todo lo que sigue.",
+      },
+      {
+        n: "04",
+        title: "Diseñar",
+        brief: "Creamos la solución.",
+        body:
+          "Creamos la solución. Estratégica cuando el problema es de enfoque. Tecnológica cuando requiere escala. Siempre adaptada al contexto real.",
+      },
+      {
+        n: "05",
+        title: "Ejecutar",
+        brief: "Construimos. Implementamos.",
+        body:
+          "Construimos. Implementamos. No entregamos un plan — entregamos una solución funcionando. Donde la mayoría falla, Noventor empieza lo importante.",
+      },
+      {
+        n: "06",
+        title: "Verificar",
+        brief: "¿El problema se resolvió? ¿El impacto es medible?",
+        body:
+          "¿El problema se resolvió? ¿El impacto es medible? Si la respuesta es no, el ciclo continúa. No declaramos victoria hasta que el progreso sea verificable.",
+      },
+    ],
+  },
+
   // — Tono editorial (de 01-context/base-conceptual.md § El tono de Noventor)
   tono: {
     eyebrow: "Cómo hablamos",
