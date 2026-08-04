@@ -139,14 +139,14 @@ export default function HerramientasPage() {
                 priority={false}
               />
               <div
-                className="-mt-2 text-[40px] md:text-[48px] font-bold tracking-[0.18em] bg-clip-text text-transparent leading-none"
+                className="-mt-2 text-[28px] sm:text-[36px] md:text-[48px] font-bold tracking-[0.14em] md:tracking-[0.18em] bg-clip-text text-transparent leading-none"
                 style={{
                   backgroundImage: "linear-gradient(90deg,#A5B4FC 0%,#93C5FD 50%,#67E8F9 100%)",
                 }}
               >
                 AULENTRA
               </div>
-              <div className="mt-3 text-[12px] md:text-[13px] uppercase tracking-[0.32em] text-ivory/45 whitespace-nowrap">
+              <div className="mt-3 text-[11px] sm:text-[12px] md:text-[13px] uppercase tracking-[0.2em] md:tracking-[0.32em] text-ivory/45">
                 Sistema operativo académico
               </div>
             </div>
@@ -175,7 +175,7 @@ export default function HerramientasPage() {
       </SectionWrapper>
 
       {/* PRÓXIMAMENTE */}
-      <SectionWrapper tone="elevated" spacing="lg" className="border-t border-border-soft">
+      <SectionWrapper tone="dark" spacing="lg" className="border-t border-border-soft">
         <Reveal><Badge tone="neutral">En investigación</Badge></Reveal>
         <Reveal delay={80}>
           <h2 className="mt-6 text-h1 text-ivory font-bold max-w-[580px]">

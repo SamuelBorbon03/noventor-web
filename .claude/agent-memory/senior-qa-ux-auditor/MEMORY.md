@@ -9,3 +9,8 @@
 - [Patrón: Sprints cierran "verde" con altos pendientes](pattern_sprints_close_with_highs_pending.md) — 3 sprints sin agotar hallazgos altos preexistentes; emojis, dead links, SVG wordmark, errores en oro siguen vivos
 - [Patrón: Browser test mobile no se ejecuta](pattern_no_browser_test_in_sprint.md) — memoria exige 375-440px, ningún sprint cumple; hallazgos quedan sospechados sin verificar
 - [Patrón: Microcopy UX sin patrones documentados](pattern_microcopy_no_documented_patterns.md) — errores, espera, success divergen entre forms porque no hay docs/microcopy-patterns.md mantenido
+- [Patrón: Disclaimers "(prov.)" filtrados a UI pública](pattern_provisional_disclaimer_leak.md) — Frontend marca copy provisional con texto renderizado en lugar de comments/data-attrs
+- [Patrón: aspect-ratio fijo aplasta en mobile](pattern_aspect_ratio_mobile_regression.md) — mockups con 16:10 forzado colapsan contenido en 375-440px sin breakpoint mobile
+- [Patrón: Unicode arrow se propaga sin migrar a Icon](pattern_unicode_arrow_propagation.md) — páginas nuevas copian `<span>←</span>` literal en vez de usar Icon primitive whitelist
+- [Patrón: Frontend declara "no puedo" cuando sí puede](pattern_frontend_declares_cant_when_can.md) — sprint atmósfera A+B+D dejó pendiente Lighthouse + browser tests con falso "requiere headless"; tools sí están disponibles localmente
+- [Patrón: halo indigo 0.055 invisible sobre bg-deep](pattern_halo_alpha_indigo_invisible_on_bgdeep.md) — composite indigo+bg-deep es tono-sobre-tono; +5 RGB delta es imperceptible; halo "default" anti-spec en su forma actual

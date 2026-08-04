@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { AdminAvatar } from "@/components/admin/AdminAvatar";
 import { cn } from "@/lib/cn";
-import { loadAdminSession, type AdminSession, ADMIN_PROFILES } from "@/lib/admin-auth";
+import { ADMIN_PROFILES } from "@/lib/admin-auth";
+import { useAdminProfile } from "@/components/admin/AdminSessionProvider";
 import { featureFlagsStatus, notificationChannels } from "@/lib/admin-seed";
+import Image from "next/image";
 
 const scopeLabel: Record<string, string> = {
   publico: "Sitio público",
@@ -20,11 +21,7 @@ const scopeStyle: Record<string, string> = {
 };
 
 export default function AdminConfiguracionPage() {
-  const [session, setSession] = useState<AdminSession | null>(null);
-
-  useEffect(() => {
-    setSession(loadAdminSession());
-  }, []);
+  const profile = useAdminProfile();
 
   return (
     <AdminShell title="Configuración">
@@ -40,15 +37,15 @@ export default function AdminConfiguracionPage() {
 
         {/* Mi perfil */}
         <Section title="Mi perfil" subtitle="Información que aparece en el panel al ingresar">
-          {session ? (
+          {profile ? (
             <div className="px-5 py-5 flex items-center gap-5">
-              <AdminAvatar profile={session.profile} size="xl" />
+              <AdminAvatar profile={profile} size="xl" />
               <div className="flex-1">
-                <div className="text-h3 font-bold text-ivory">{session.profile.name}</div>
-                <div className="text-small text-ivory/60 mt-1">{session.profile.role} · Noventor Holding</div>
-                <div className="text-caption text-ivory/45 mt-0.5 font-mono">{session.profile.email}</div>
+                <div className="text-h3 font-bold text-ivory">{profile.name}</div>
+                <div className="text-small text-ivory/60 mt-1">{profile.role} · Noventor Holding</div>
+                <div className="text-caption text-ivory/45 mt-0.5 font-mono">{profile.email}</div>
                 <div className="mt-3 text-caption text-ivory/40">
-                  Sesión iniciada · {new Date(session.loggedInAt).toLocaleString("es-ES")}
+                  Sesión activa · cuenta de fundador
                 </div>
               </div>
               <button
@@ -84,6 +81,12 @@ export default function AdminConfiguracionPage() {
 
         {/* Canales de notificación */}
         <Section title="Canales de notificación" subtitle="A dónde llegan las alertas del ecosistema">
+          {notificationChannels.length === 0 ? (
+            <div className="px-5 py-8 text-center">
+              <div className="text-small text-ivory/60">Sin canales de notificación configurados.</div>
+              <div className="mt-1 text-caption text-ivory/40">Los canales aparecerán aquí cuando se conecten.</div>
+            </div>
+          ) : (
           <ul className="divide-y divide-border-soft/50">
             {notificationChannels.map((c) => (
               <li key={c.address} className="px-5 py-4 flex items-center justify-between gap-4">
@@ -116,10 +119,18 @@ export default function AdminConfiguracionPage() {
               </li>
             ))}
           </ul>
+          )}
         </Section>
 
         {/* Feature flags */}
         <Section title="Feature flags del ecosistema" subtitle="Estado de las banderas que controlan qué se expone y qué se mantiene apagado">
+          {featureFlagsStatus.length === 0 ? (
+            <div className="px-5 py-8 text-center">
+              <div className="text-small text-ivory/60">Sin flags configurados todavía.</div>
+              <div className="mt-1 text-caption text-ivory/40">Las banderas del ecosistema aparecerán aquí al definirse.</div>
+            </div>
+          ) : (
+          <>
           <ul className="divide-y divide-border-soft/50">
             {featureFlagsStatus.map((f) => (
               <li key={f.key} className="px-5 py-4">
@@ -153,16 +164,35 @@ export default function AdminConfiguracionPage() {
           <div className="px-5 py-3 border-t border-border-soft/50 text-caption text-ivory/45 leading-relaxed">
             Los flags son de solo lectura por ahora. Al habilitar backend, este panel permitirá alternarlos en caliente.
           </div>
+          </>
+          )}
         </Section>
 
-        {/* Información del panel */}
-        <Section title="Información del panel" subtitle="Versión y estado operativo">
-          <div className="px-5 py-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <InfoItem label="Versión" value="Panel v0.1" />
-            <InfoItem label="Entorno" value="Desarrollo local" />
-            <InfoItem label="Datos" value="Mock (localStorage)" />
+        {/* Identidad institucional */}
+        <div className="relative rounded-card border border-gold/20 bg-surface-elevated/60 overflow-hidden">
+          <div className="h-[2px] bg-gold-gradient" />
+          <div className="absolute -top-12 -right-10 w-44 h-44 rounded-full bg-gold/[0.05] blur-3xl pointer-events-none" />
+          <div className="relative px-6 py-7 flex items-center gap-5">
+            <div className="w-14 h-14 rounded-xl bg-obsidian border border-gold/25 flex items-center justify-center shadow-[0_0_30px_rgba(216,194,156,0.18)] flex-shrink-0">
+              <Image
+                src="/brand/noventor_isotipo_transparent.png"
+                alt="Noventor"
+                width={32}
+                height={32}
+                className="object-contain"
+              />
+            </div>
+            <div className="min-w-0">
+              <div className="text-[10px] uppercase tracking-[0.32em] text-gold/70 mb-2">Holding tecnológico</div>
+              <div className="font-serif text-[28px] leading-none text-ivory">
+                Noventor <span className="bg-gold-gradient bg-clip-text text-transparent">S.A.S</span>
+              </div>
+              <div className="mt-2.5 text-caption text-ivory/40 font-mono tracking-wide">
+                NIT 902.077.895-8 · Bogotá D.C., Colombia
+              </div>
+            </div>
           </div>
-        </Section>
+        </div>
       </div>
     </AdminShell>
   );
@@ -191,11 +221,3 @@ function Section({
   );
 }
 
-function InfoItem({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <div className="text-[10px] uppercase tracking-[0.22em] text-ivory/40 mb-1">{label}</div>
-      <div className="text-small text-ivory font-semibold">{value}</div>
-    </div>
-  );
-}

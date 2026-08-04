@@ -16,6 +16,15 @@ function formatMoney(n: number) {
 export default function AdminHerramientasPage() {
   const t = aulentraTool;
 
+  // Aulentra es real, pero todavía sin métricas registradas.
+  const hasGrowth = t.growth6m.length > 0;
+  const growthFirst = hasGrowth ? t.growth6m[0] : 0;
+  const growthLast = hasGrowth ? t.growth6m[t.growth6m.length - 1] : 0;
+  const growthPct =
+    hasGrowth && growthFirst > 0
+      ? Math.round(((growthLast - growthFirst) / growthFirst) * 100)
+      : 0;
+
   return (
     <AdminShell title="Herramientas">
       <div className="max-w-[1100px] space-y-8">
@@ -47,9 +56,9 @@ export default function AdminHerramientasPage() {
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-2 text-[10px] font-semibold px-2.5 py-1 rounded-pill bg-emerald-400/10 text-emerald-300 border border-emerald-400/25">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                Activa
+              <span className="inline-flex items-center gap-2 text-[10px] font-semibold px-2.5 py-1 rounded-pill bg-surface-hover text-ivory/45 border border-border-soft">
+                <span className="w-1.5 h-1.5 rounded-full bg-ivory/30" />
+                Sin actividad aún
               </span>
               <span className="text-caption text-ivory/40">v1 · MVP comercial</span>
             </div>
@@ -64,18 +73,24 @@ export default function AdminHerramientasPage() {
               </div>
               <div className="text-h2 font-bold text-ivory leading-none">{t.subscriptions.active}</div>
               <div className="mt-2 text-caption text-ivory/55">activas</div>
-              <div className="mt-4 flex items-center gap-5 text-caption">
-                <div className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  <span className="text-ivory/70">+{t.subscriptions.new}</span>
-                  <span className="text-ivory/40">nuevas</span>
+              {t.subscriptions.active === 0 &&
+              t.subscriptions.new === 0 &&
+              t.subscriptions.canceled === 0 ? (
+                <div className="mt-4 text-caption text-ivory/35">Sin movimientos aún</div>
+              ) : (
+                <div className="mt-4 flex items-center gap-5 text-caption">
+                  <div className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                    <span className="text-ivory/70">+{t.subscriptions.new}</span>
+                    <span className="text-ivory/40">nuevas</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                    <span className="text-ivory/70">−{t.subscriptions.canceled}</span>
+                    <span className="text-ivory/40">canceladas</span>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                  <span className="text-ivory/70">−{t.subscriptions.canceled}</span>
-                  <span className="text-ivory/40">canceladas</span>
-                </div>
-              </div>
+              )}
             </div>
 
             {/* Ingresos */}
@@ -86,13 +101,26 @@ export default function AdminHerramientasPage() {
               <div className="text-h2 font-bold text-ivory leading-none">
                 {formatMoney(t.revenue.thisMonth)}
               </div>
-              <div className="mt-2 text-caption">
-                <span className="text-emerald-300 font-semibold">↑ +{t.revenue.deltaPct.toFixed(1)}%</span>
-                <span className="text-ivory/45"> vs mes anterior</span>
-              </div>
-              <div className="mt-3 text-caption text-ivory/55">
-                Proyección anual · {formatMoney(t.revenue.annualProjection)}
-              </div>
+              {t.revenue.thisMonth === 0 ? (
+                <>
+                  <div className="mt-2 text-caption text-ivory/35">Sin ingresos aún</div>
+                  <div className="mt-3 text-caption text-ivory/45">
+                    Proyección anual · sin datos aún
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="mt-2 text-caption">
+                    <span className="text-emerald-300 font-semibold">
+                      ↑ +{t.revenue.deltaPct.toFixed(1)}%
+                    </span>
+                    <span className="text-ivory/45"> vs mes anterior</span>
+                  </div>
+                  <div className="mt-3 text-caption text-ivory/55">
+                    Proyección anual · {formatMoney(t.revenue.annualProjection)}
+                  </div>
+                </>
+              )}
             </div>
 
             {/* Estado técnico */}
@@ -100,16 +128,35 @@ export default function AdminHerramientasPage() {
               <div className="text-[10px] uppercase tracking-[0.22em] text-ivory/40 mb-2">
                 Estado técnico
               </div>
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                <span className="text-h2 font-bold text-ivory leading-none">Operativo</span>
-              </div>
-              <div className="mt-2 text-caption text-ivory/55">Uptime · {t.technical.uptimePct.toFixed(2)}%</div>
-              <div className="mt-3 text-caption text-ivory/45 leading-relaxed">
-                Última incidencia · {t.technical.lastIncident}
-                <br />
-                Próx. mantenimiento · {t.technical.nextMaintenance}
-              </div>
+              {t.technical.uptimePct === 0 ? (
+                <>
+                  <div className="flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-ivory/30" />
+                    <span className="text-h2 font-bold text-ivory/70 leading-none">Sin datos</span>
+                  </div>
+                  <div className="mt-2 text-caption text-ivory/35">Uptime · sin datos aún</div>
+                  <div className="mt-3 text-caption text-ivory/35 leading-relaxed">
+                    Última incidencia · {t.technical.lastIncident}
+                    <br />
+                    Próx. mantenimiento · {t.technical.nextMaintenance}
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                    <span className="text-h2 font-bold text-ivory leading-none">Operativo</span>
+                  </div>
+                  <div className="mt-2 text-caption text-ivory/55">
+                    Uptime · {t.technical.uptimePct.toFixed(2)}%
+                  </div>
+                  <div className="mt-3 text-caption text-ivory/45 leading-relaxed">
+                    Última incidencia · {t.technical.lastIncident}
+                    <br />
+                    Próx. mantenimiento · {t.technical.nextMaintenance}
+                  </div>
+                </>
+              )}
             </div>
           </div>
 
@@ -121,14 +168,20 @@ export default function AdminHerramientasPage() {
                 Crecimiento · últimos 6 meses
               </div>
               <GrowthSparkline points={t.growth6m} color="#4F46E5" height={80} />
-              <div className="mt-3 flex items-baseline justify-between">
-                <div className="text-caption text-ivory/45">
-                  De {t.growth6m[0]} → {t.growth6m[t.growth6m.length - 1]} suscripciones
+              {hasGrowth ? (
+                <div className="mt-3 flex items-baseline justify-between">
+                  <div className="text-caption text-ivory/45">
+                    De {growthFirst} → {growthLast} suscripciones
+                  </div>
+                  <div className="text-caption font-semibold text-emerald-300">
+                    +{growthPct}%
+                  </div>
                 </div>
-                <div className="text-caption font-semibold text-emerald-300">
-                  +{Math.round(((t.growth6m[t.growth6m.length - 1] - t.growth6m[0]) / t.growth6m[0]) * 100)}%
+              ) : (
+                <div className="mt-3 text-caption text-ivory/35">
+                  La tendencia aparecerá cuando haya suscripciones registradas.
                 </div>
-              </div>
+              )}
             </div>
 
             {/* Health bars */}
@@ -136,24 +189,35 @@ export default function AdminHerramientasPage() {
               <div className="text-[10px] uppercase tracking-[0.22em] text-ivory/40 mb-1">
                 Capacidad operativa
               </div>
-              <HealthBar
-                label="Capacidad de licencias"
-                value={t.health.capacityUtilization}
-                displayValue={`${t.health.capacityUtilization}% utilizada`}
-                tone="ok"
-              />
-              <HealthBar
-                label="Pagos al corriente"
-                value={t.health.paymentsOnTime}
-                displayValue={`${t.health.paymentsOnTime}%`}
-                tone="ok"
-              />
-              <HealthBar
-                label="Tickets de soporte"
-                value={Math.min(100, t.health.openTickets * 20)}
-                displayValue={`${t.health.openTickets} pendientes`}
-                tone={t.health.openTickets > 5 ? "warn" : "ok"}
-              />
+              {t.health.capacityUtilization === 0 &&
+              t.health.paymentsOnTime === 0 &&
+              t.health.openTickets === 0 ? (
+                <div className="rounded-lg border border-dashed border-border-soft/70 bg-surface/40 px-4 py-5 text-caption text-ivory/35">
+                  Sin datos aún — los indicadores de capacidad aparecerán con la
+                  primera institución activa.
+                </div>
+              ) : (
+                <>
+                  <HealthBar
+                    label="Capacidad de licencias"
+                    value={t.health.capacityUtilization}
+                    displayValue={`${t.health.capacityUtilization}% utilizada`}
+                    tone="ok"
+                  />
+                  <HealthBar
+                    label="Pagos al corriente"
+                    value={t.health.paymentsOnTime}
+                    displayValue={`${t.health.paymentsOnTime}%`}
+                    tone="ok"
+                  />
+                  <HealthBar
+                    label="Tickets de soporte"
+                    value={Math.min(100, t.health.openTickets * 20)}
+                    displayValue={`${t.health.openTickets} pendientes`}
+                    tone={t.health.openTickets > 5 ? "warn" : "ok"}
+                  />
+                </>
+              )}
             </div>
           </div>
         </div>

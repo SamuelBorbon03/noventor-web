@@ -22,11 +22,11 @@ export default function NotFound() {
         </Reveal>
 
         <Reveal delay={80}>
-          <div className="mt-10 flex items-baseline gap-6">
-            <span className="font-mono text-[120px] md:text-[180px] leading-none font-extralight bg-gold-gradient bg-clip-text text-transparent select-none">
+          <div className="mt-10 flex flex-col sm:flex-row sm:items-baseline gap-3 sm:gap-6">
+            <span className="font-mono text-[88px] sm:text-[120px] md:text-[180px] leading-none font-extralight bg-gold-gradient bg-clip-text text-transparent select-none">
               404
             </span>
-            <span className="text-h2 text-ivory/55 italic font-serif leading-tight">
+            <span className="text-h3 sm:text-h2 text-ivory/55 italic font-serif leading-tight">
               Esta ruta<br />no existe.
             </span>
           </div>

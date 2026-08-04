@@ -10,9 +10,11 @@ interface AdminHeaderProps {
   onLogout: () => void;
   /** Título dinámico según la ruta */
   title?: string;
+  /** Abre el drawer de navegación en móvil/tablet (< lg) */
+  onMenuClick?: () => void;
 }
 
-export function AdminHeader({ profile, onLogout, title = "Dashboard" }: AdminHeaderProps) {
+export function AdminHeader({ profile, onLogout, title = "Dashboard", onMenuClick }: AdminHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -26,11 +28,24 @@ export function AdminHeader({ profile, onLogout, title = "Dashboard" }: AdminHea
   }, [menuOpen]);
 
   return (
-    <header className="h-[72px] sticky top-0 z-20 bg-obsidian/90 backdrop-blur-md border-b border-border-soft flex items-center justify-between px-6 lg:px-10">
-      <div className="flex items-center gap-3">
-        <div>
+    <header className="h-[72px] sticky top-0 z-20 bg-obsidian/90 backdrop-blur-md border-b border-border-soft flex items-center justify-between px-4 sm:px-6 lg:px-10">
+      <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+        {/* Hamburguesa — solo < lg; abre el drawer de navegación */}
+        <button
+          type="button"
+          onClick={onMenuClick}
+          aria-label="Abrir menú de navegación"
+          className="lg:hidden inline-flex items-center justify-center w-10 h-10 -ml-2 shrink-0 text-ivory hover:text-gold transition-colors"
+        >
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+            <line x1="3" y1="6" x2="19" y2="6" />
+            <line x1="3" y1="11" x2="19" y2="11" />
+            <line x1="3" y1="16" x2="19" y2="16" />
+          </svg>
+        </button>
+        <div className="min-w-0">
           <div className="text-[10px] uppercase tracking-[0.22em] text-ivory/40">Panel · Noventor Holding</div>
-          <h1 className="text-h3 font-bold text-ivory leading-none mt-1">{title}</h1>
+          <h1 className="text-h3 font-bold text-ivory leading-none mt-1 truncate">{title}</h1>
         </div>
       </div>
 

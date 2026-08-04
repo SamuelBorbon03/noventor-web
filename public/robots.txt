@@ -1,3 +1,8 @@
-# Pre-lanzamiento — no indexar hasta que el sitio esté oficialmente publicado.
+# Noventor — sitio público. Indexación abierta a buscadores.
 User-agent: *
-Disallow: /
+Allow: /
+
+# PERMANENTE — el panel administrativo nunca debe indexarse.
+Disallow: /admin
+
+Sitemap: https://noventor.co/sitemap.xml

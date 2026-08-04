@@ -55,11 +55,13 @@ const config: Config = {
       },
       fontSize: {
         // Base 16px — escala modular del sistema visual
-        display:  ["3.5rem",   { lineHeight: "1.1",  letterSpacing: "-0.02em", fontWeight: "700" }], // 56px
-        "h1":     ["2.75rem",  { lineHeight: "1.15", letterSpacing: "-0.02em", fontWeight: "700" }], // 44px
-        "h2":     ["2rem",     { lineHeight: "1.2",  letterSpacing: "-0.01em", fontWeight: "700" }], // 32px
-        "h3":     ["1.5rem",   { lineHeight: "1.3",  letterSpacing: "0",       fontWeight: "600" }], // 24px
-        "body-l": ["1.25rem",  { lineHeight: "1.65", letterSpacing: "0",       fontWeight: "400" }], // 20px
+        // Títulos con clamp(): escalan con fluidez. El MÁXIMO conserva el tamaño
+        // desktop aprobado; el mínimo evita que el titular desborde en móvil.
+        display:  ["clamp(2.25rem, 7vw, 3.5rem)",     { lineHeight: "1.1",  letterSpacing: "-0.02em", fontWeight: "700" }], // 36 → 56px
+        "h1":     ["clamp(1.875rem, 5.2vw, 2.75rem)", { lineHeight: "1.15", letterSpacing: "-0.02em", fontWeight: "700" }], // 30 → 44px
+        "h2":     ["clamp(1.625rem, 4vw, 2rem)",      { lineHeight: "1.2",  letterSpacing: "-0.01em", fontWeight: "700" }], // 26 → 32px
+        "h3":     ["clamp(1.3125rem, 3vw, 1.5rem)",   { lineHeight: "1.3",  letterSpacing: "0",       fontWeight: "600" }], // 21 → 24px
+        "body-l": ["clamp(1.125rem, 2.2vw, 1.25rem)", { lineHeight: "1.65", letterSpacing: "0",       fontWeight: "400" }], // 18 → 20px
         "body":   ["1rem",     { lineHeight: "1.65", letterSpacing: "0",       fontWeight: "400" }], // 16px
         "small":  ["0.875rem", { lineHeight: "1.5",  letterSpacing: "0",       fontWeight: "400" }], // 14px
         "caption":["0.75rem",  { lineHeight: "1.4",  letterSpacing: "0.05em",  fontWeight: "500" }], // 12px

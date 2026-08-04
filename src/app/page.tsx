@@ -125,7 +125,7 @@ export default function HomePage() {
       </SectionWrapper>
 
       {/* ══════════════════ 03 · POR QUÉ NOVENTOR ══════════════════ */}
-      <SectionWrapper tone="elevated" spacing="lg" className="border-t border-border-soft">
+      <SectionWrapper tone="dark" spacing="lg" className="border-t border-border-soft">
         <Reveal><Badge tone="gold">{landing.porQue.eyebrow}</Badge></Reveal>
         <Reveal delay={80}>
           <h2 className="mt-6 text-h1 text-ivory font-bold max-w-[680px]">
@@ -148,11 +148,11 @@ export default function HomePage() {
 
       {/* ══════════════════ 04 · SOBRE NOSOTROS (snippet) ══════════════════ */}
       <SectionWrapper tone="dark" spacing="lg" className="border-t border-border-soft">
-        <div className="grid md:grid-cols-[1fr_1fr] gap-12 md:gap-20 items-center">
+        <div className="grid md:grid-cols-[1.1fr_0.9fr] gap-12 md:gap-16 items-center">
           <Reveal>
             <div>
               <Badge tone="neutral">{landing.nosotros.eyebrow}</Badge>
-              <h2 className="mt-6 text-h1 text-ivory font-bold">{landing.nosotros.headline}</h2>
+              <h2 className="mt-6 font-serif font-semibold text-[clamp(28px,3.4vw,40px)] leading-[1.14] tracking-[-0.01em] text-ivory">{landing.nosotros.headline}</h2>
               <p className="mt-6 text-body-l text-ivory/70 leading-relaxed">{landing.nosotros.body}</p>
               <div className="mt-8">
                 <Button href={landing.nosotros.link.href} variant="link">
@@ -163,20 +163,20 @@ export default function HomePage() {
           </Reveal>
 
           <Reveal delay={120}>
-            <div className="flex gap-5">
-              {/* Avatar placeholder socios */}
-              {[
-                { initials: "MG", name: "Miguel", role: "Co-fundador" },
-                { initials: "SB", name: "Samuel", role: "Co-fundador" },
-              ].map((s) => (
-                <div key={s.initials} className="flex-1 rounded-card border border-border-soft bg-surface p-5 text-center">
-                  <div className="w-14 h-14 rounded-full bg-gold-gradient flex items-center justify-center text-obsidian font-bold text-h3 mx-auto mb-3">
-                    {s.initials}
-                  </div>
-                  <div className="text-small font-semibold text-ivory">{s.name}</div>
-                  <div className="text-caption text-ivory/50 mt-0.5">{s.role}</div>
-                </div>
-              ))}
+            <div className="relative rounded-card border border-gold/20 bg-surface-elevated/40 overflow-hidden p-10 flex flex-col items-center text-center justify-center min-h-[360px]">
+              <div className="absolute -top-20 -right-16 w-60 h-60 rounded-full bg-gold/[0.05] blur-3xl pointer-events-none" />
+              <div className="relative w-[72px] h-[72px] rounded-2xl bg-obsidian border border-gold/25 flex items-center justify-center shadow-[0_0_40px_rgba(216,194,156,0.16)] mb-6">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/brand/noventor_isotipo_transparent.png" alt="Noventor" className="w-10 h-10 object-contain" />
+              </div>
+              <p className="relative font-serif text-[21px] text-ivory leading-snug max-w-[300px]">
+                Transformamos problemáticas reales en{" "}
+                <span className="bg-gold-gradient bg-clip-text text-transparent">soluciones de alto impacto.</span>
+              </p>
+              <div className="relative mt-6 pt-5 border-t border-border-soft/60 w-full max-w-[240px]">
+                <div className="text-caption uppercase tracking-[0.26em] text-ivory/45">Holding tecnológico</div>
+                <div className="mt-1 text-caption text-ivory/35">Bogotá, Colombia</div>
+              </div>
             </div>
           </Reveal>
         </div>

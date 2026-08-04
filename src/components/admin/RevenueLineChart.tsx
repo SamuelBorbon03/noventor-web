@@ -1,5 +1,32 @@
 import type { RevenueSeries } from "@/lib/admin-seed";
 
+/**
+ * Estado vacío sobrio para gráficos sin datos.
+ * Ícono dorado sutil + leyenda tenue, alineado al alto de los charts (~240px).
+ */
+function ChartEmptyState({ message }: { message: string }) {
+  return (
+    <div className="flex h-[240px] flex-col items-center justify-center gap-3 text-center">
+      <svg
+        width="32"
+        height="32"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="text-gold/40"
+        aria-hidden="true"
+      >
+        <path d="M3 3v18h18" />
+        <path d="m7 14 3-3 3 3 4-5" strokeDasharray="2 3" />
+      </svg>
+      <p className="text-small text-ivory/40">{message}</p>
+    </div>
+  );
+}
+
 interface RevenueLineChartProps {
   months: string[];
   series: RevenueSeries[];
@@ -12,6 +39,14 @@ interface RevenueLineChartProps {
  * Usa viewBox escalable → responsive sin libs externas.
  */
 export function RevenueLineChart({ months, series, currency = "$" }: RevenueLineChartProps) {
+  // Sin datos → estado vacío sobrio (evita Math.max sobre [] = -Infinity y división por -1).
+  const hasData =
+    months.length > 0 && series.some((s) => s.points.some((p) => p > 0));
+
+  if (!hasData) {
+    return <ChartEmptyState message="Sin datos para graficar aún" />;
+  }
+
   const W = 640;
   const H = 240;
   const PAD_L = 52;
@@ -48,7 +83,7 @@ export function RevenueLineChart({ months, series, currency = "$" }: RevenueLine
     <div className="w-full overflow-x-auto">
       <svg
         viewBox={`0 0 ${W} ${H}`}
-        className="w-full h-[240px]"
+        className="w-full min-w-[560px] h-[240px]"
         role="img"
         aria-label="Gráfico de ingresos últimos 12 meses por herramienta"
       >

@@ -1,16 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import {
-  type AdminProfile,
-  identifyAdmin,
-  authenticateAdmin,
-  saveAdminSession,
-  loadAdminSession,
-} from "@/lib/admin-auth";
+import { type AdminProfile, identifyAdmin } from "@/lib/admin-auth";
 import { AdminAvatar } from "@/components/admin/AdminAvatar";
 
 type LoginStep =
@@ -34,31 +28,6 @@ export default function AdminLoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
-  const [hydrated, setHydrated] = useState(false);
-
-  // Si ya hay sesión, salta directo al dashboard
-  useEffect(() => {
-    const existing = loadAdminSession();
-    if (existing) {
-      router.replace("/admin/dashboard");
-      return;
-    }
-    setHydrated(true);
-  }, [router]);
-
-  if (!hydrated) {
-    return (
-      <div className="min-h-screen bg-obsidian flex items-center justify-center">
-        <div className="flex items-center gap-3 text-ivory/40 text-small">
-          <svg className="animate-spin" width="16" height="16" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="3" strokeOpacity="0.25" />
-            <path d="M21 12a9 9 0 00-9-9" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-          </svg>
-          Verificando…
-        </div>
-      </div>
-    );
-  }
 
   const handleIdentify = (e: React.FormEvent) => {
     e.preventDefault();
@@ -77,20 +46,27 @@ export default function AdminLoginPage() {
     }, 280);
   };
 
-  const handleAuthenticate = (e: React.FormEvent) => {
+  const handleAuthenticate = async (e: React.FormEvent) => {
     e.preventDefault();
     if (step.kind !== "authenticate") return;
     setBusy(true);
-    setTimeout(() => {
-      const result = authenticateAdmin(step.profile, password);
-      if (!result.ok) {
-        setStep({ kind: "authenticate", profile: step.profile, error: result.reason });
+    try {
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+      if (!res.ok) {
+        setStep({ kind: "authenticate", profile: step.profile, error: "bad_password" });
         setBusy(false);
         return;
       }
-      saveAdminSession(result.session);
       router.replace("/admin/dashboard");
-    }, 320);
+      router.refresh();
+    } catch {
+      setStep({ kind: "authenticate", profile: step.profile, error: "bad_password" });
+      setBusy(false);
+    }
   };
 
   const resetToIdentify = () => {
@@ -212,7 +188,7 @@ function IdentifyStep({
         type="email"
         value={email}
         onChange={(e) => onEmailChange(e.target.value)}
-        placeholder="tu@noventor.com"
+        placeholder="tu@noventor.co"
         autoComplete="email"
         required
         autoFocus

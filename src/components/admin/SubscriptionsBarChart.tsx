@@ -1,5 +1,33 @@
 import type { SubscriptionMonth } from "@/lib/admin-seed";
 
+/**
+ * Estado vacío sobrio para gráficos sin datos.
+ * Ícono dorado sutil + leyenda tenue, alineado al alto del chart (~260px).
+ */
+function ChartEmptyState({ message }: { message: string }) {
+  return (
+    <div className="flex h-[260px] flex-col items-center justify-center gap-3 text-center">
+      <svg
+        width="32"
+        height="32"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="text-gold/40"
+        aria-hidden="true"
+      >
+        <path d="M3 3v18h18" />
+        <rect x="7" y="12" width="3" height="5" rx="0.5" strokeDasharray="2 3" />
+        <rect x="13" y="8" width="3" height="9" rx="0.5" strokeDasharray="2 3" />
+      </svg>
+      <p className="text-small text-ivory/40">{message}</p>
+    </div>
+  );
+}
+
 interface SubscriptionsBarChartProps {
   data: SubscriptionMonth[];
 }
@@ -14,6 +42,11 @@ interface SubscriptionsBarChartProps {
  *  - Bajas del mes (ámbar) anotadas debajo como contrapunto
  */
 export function SubscriptionsBarChart({ data }: SubscriptionsBarChartProps) {
+  // Sin datos → estado vacío sobrio (evita Math.max sobre [] = -Infinity y división por 0).
+  if (data.length === 0) {
+    return <ChartEmptyState message="Sin datos para graficar aún" />;
+  }
+
   const W = 640;
   const H = 260;
   const PAD_L = 40;
@@ -36,7 +69,7 @@ export function SubscriptionsBarChart({ data }: SubscriptionsBarChartProps) {
     <div className="w-full overflow-x-auto">
       <svg
         viewBox={`0 0 ${W} ${H}`}
-        className="w-full h-[260px]"
+        className="w-full min-w-[520px] h-[260px]"
         role="img"
         aria-label="Gráfico de suscripciones últimos 6 meses"
       >

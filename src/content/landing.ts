@@ -83,9 +83,14 @@ export const landing = {
 
   nosotros: {
     eyebrow: "Quiénes somos",
-    headline: "Noventor no nace como empresa. Nace como una forma de construir.",
-    body: "Detrás del sistema hay dos personas con una convicción compartida: los problemas reales merecen infraestructura que los sostenga con la profundidad que exigen. No plantillas. No software genérico. Sistemas diseñados para su propósito.",
-    link: { label: "Conocer el equipo", href: "/nosotros" },
+    headline: "Noventor no nace solo para desarrollar software. Nace para construir la capacidad que las organizaciones necesitan para crecer.",
+    body: "Surge de una forma rigurosa de abordar los problemas de las organizaciones: comprenderlos en profundidad antes de proponer una solución. Partimos de una convicción — una organización no necesita más sistemas, sino sistemas que amplíen su capacidad de coordinar, decidir y crecer sin multiplicar su complejidad. Esa es la infraestructura que diseñamos, y la sostiene un equipo que comparte el mismo criterio.",
+    link: { label: "Conozca al equipo", href: "/nosotros" },
+    team: [
+      { name: "Miguel Angel Higuera Duque", role: "CEO", photo: "/equipo/miguel-higuera.jpg", position: "center 25%", scale: 1, origin: "center 25%" },
+      { name: "Samuel Felipe Muñoz Borbón", role: "CPO", photo: "/equipo/samuel-munoz.jpg", position: "center top", scale: 1.38, origin: "center 8%" },
+      { name: "Ingrid Maritza Muñoz Rubio", role: "COO", photo: "/equipo/ingrid-munoz.jpg", position: "55% 35%", scale: 1.12, origin: "55% 30%" },
+    ],
   },
 
   cta: {

@@ -206,20 +206,73 @@ export const nosotros = {
   // ════════════════════════════════════════════════════════════════════
 
   equipo: {
-    provisional: true,
+    provisional: false,
     eyebrow: "Equipo",
     headline: "Las personas detrás de Noventor.",
     body:
-      "Noventor opera con un equipo reducido y enfocado: socios fundadores con responsabilidad sobre estrategia, investigación y ejecución; colaboradores especializados que se incorporan según el problema lo requiera. Sin estructura inflada. Sin overhead innecesario.",
-    nota: "Esta sección es propuesta provisional. Pendiente: nombres, roles y bios oficiales de los socios.",
+      "Noventor opera con un equipo reducido y enfocado: tres socios fundadores con responsabilidad directa sobre estrategia, producto y operación, y colaboradores especializados que se incorporan según el problema lo requiera. Sin estructura inflada. Sin overhead innecesario.",
+    miembros: [
+      {
+        nombre: "Miguel Angel Higuera Duque",
+        rol: "CEO · Estrategia y negocio",
+        foto: "/equipo/miguel-higuera.jpg",
+        position: "center 25%",
+        scale: 1,
+        origin: "center 25%",
+        bio: "Ingeniero de sistemas y administrador de empresas, con MBA y especialización en finanzas. Más de 9 años liderando transformación digital, analítica e inteligencia artificial en organizaciones de gran escala. Dirige la estrategia corporativa, financiera y de negocio.",
+      },
+      {
+        nombre: "Samuel Felipe Muñoz Borbón",
+        rol: "CPO · Producto y tecnología",
+        foto: "/equipo/samuel-munoz.jpg",
+        position: "center top",
+        scale: 1.38,
+        origin: "center 8%",
+        bio: "Profesional y docente enfocado en el diseño y desarrollo de productos digitales. Concibe y construye las plataformas del ecosistema junto a sus socios; lidera la estrategia de producto, la arquitectura funcional y el desarrollo técnico, con foco en IA y experiencia de usuario.",
+      },
+      {
+        nombre: "Ingrid Muñoz Rubio",
+        rol: "COO · Operación",
+        foto: "/equipo/ingrid-munoz.jpg",
+        position: "55% 35%",
+        scale: 1.12,
+        origin: "55% 30%",
+        bio: "Especialista en gestión administrativa, operación empresarial y relacionamiento con clientes. Lidera la operación de Noventor: coordinación, procesos internos, seguimiento de clientes y el aseguramiento de la calidad en cada proyecto.",
+      },
+    ],
   },
 
   historia: {
-    provisional: true,
+    provisional: false,
     eyebrow: "Historia",
-    headline: "De dónde viene Noventor.",
-    body:
-      "Noventor nace de la observación de un patrón repetido en empresas y sectores: las soluciones disponibles rara vez resuelven el problema real. Surgen como respuesta a esa brecha — una empresa diseñada para investigar antes de proponer y ejecutar antes de declarar resultado.",
-    nota: "Esta sección es propuesta provisional. Pendiente: año de fundación, fundadores, hito narrativo definitivo.",
+    headline: "El problema que dio origen a Noventor.",
+    parrafos: [
+      {
+        destacar: false,
+        texto:
+          "Durante años vimos repetirse la misma historia en organizaciones de distintos sectores. Cuando aparecía un desafío importante, la respuesta casi siempre era la misma: adquirir una nueva plataforma, contratar otro software o iniciar un proyecto tecnológico.",
+      },
+      {
+        destacar: false,
+        texto:
+          "Sin embargo, el problema rara vez estaba en la ausencia de herramientas. Estaba en la falta de comprensión del sistema que esas herramientas debían resolver.",
+      },
+      {
+        destacar: false,
+        texto:
+          "Los procesos seguían siendo complejos, la información permanecía fragmentada y la tecnología terminaba adaptándose a las limitaciones de la organización, en lugar de ayudar a transformarla.",
+      },
+      { destacar: true, texto: "Noventor nace para romper ese ciclo." },
+      {
+        destacar: false,
+        texto:
+          "Creemos que la tecnología solo genera valor cuando es consecuencia de entender profundamente un problema, no cuando se convierte en el punto de partida. Por eso investigamos antes de proponer, diseñamos antes de desarrollar y construimos soluciones que responden a la realidad de cada organización, no a una plantilla predefinida.",
+      },
+      {
+        destacar: true,
+        texto:
+          "No construimos software por construir. Diseñamos sistemas capaces de evolucionar junto con las organizaciones que los utilizan.",
+      },
+    ],
   },
 } as const;

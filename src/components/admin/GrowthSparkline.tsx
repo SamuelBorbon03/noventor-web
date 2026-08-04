@@ -13,7 +13,17 @@ export function GrowthSparkline({ points, color = "#4F46E5", height = 64 }: Grow
   const H = height;
   const PAD = 4;
 
-  if (points.length === 0) return null;
+  // Sin datos aún — estado vacío sobrio en lugar de romper con Math.max/min sobre [].
+  if (points.length === 0) {
+    return (
+      <div
+        className="w-full rounded-lg border border-dashed border-border-soft/70 bg-surface/40 flex items-center justify-center"
+        style={{ height }}
+      >
+        <span className="text-caption text-ivory/35">Sin datos aún</span>
+      </div>
+    );
+  }
 
   const max = Math.max(...points);
   const min = Math.min(...points);

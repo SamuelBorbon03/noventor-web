@@ -87,14 +87,9 @@ export function Footer() {
             <div className="text-caption uppercase tracking-[0.22em] text-ivory/50 mb-5">Contacto</div>
             <ul className="space-y-2.5">
               <li>
-                <a href="#" className="text-small text-ivory/75 hover:text-gold transition-colors">
-                  contacto@noventor.com
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-small text-ivory/75 hover:text-gold transition-colors">
-                  LinkedIn
-                </a>
+                <Link href="/contacto" className="text-small text-ivory/75 hover:text-gold transition-colors">
+                  Escríbenos
+                </Link>
               </li>
               <li>
                 <span className="text-small text-ivory/75">Colombia</span>
@@ -109,9 +104,9 @@ export function Footer() {
             © {currentYear} Noventor. Todos los derechos reservados.
           </p>
           <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-2 text-small text-ivory/45">
-            <Link href="#" className="hover:text-gold transition-colors">Aviso legal</Link>
-            <Link href="#" className="hover:text-gold transition-colors">Privacidad</Link>
-            <Link href="#" className="hover:text-gold transition-colors">Términos</Link>
+            <Link href="/aviso-legal" className="hover:text-gold transition-colors">Aviso legal</Link>
+            <Link href="/privacidad" className="hover:text-gold transition-colors">Privacidad</Link>
+            <Link href="/terminos" className="hover:text-gold transition-colors">Términos</Link>
           </nav>
         </div>
       </Container>

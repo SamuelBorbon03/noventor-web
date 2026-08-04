@@ -3,7 +3,6 @@ import { PageHero } from "@/components/ui/PageHero";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { Badge } from "@/components/ui/Badge";
 import { Reveal } from "@/components/ui/Reveal";
-import { Provisional } from "@/components/ui/Provisional";
 import { CycleSection } from "@/components/sections/CycleSection";
 import { nosotros } from "@/content/nosotros";
 
@@ -65,9 +64,9 @@ export default function NosotrosPage() {
           <div className="border-t border-border-soft">
             {nosotros.identidad.queNoEs.map((it, i) => (
               <Reveal key={it.label} delay={(i % 3) * 60}>
-                <div className="grid grid-cols-[auto_1fr] md:grid-cols-[260px_1fr] gap-x-6 gap-y-1 py-5 border-b border-border-soft items-baseline">
+                <div className="grid grid-cols-1 md:grid-cols-[260px_1fr] gap-x-6 gap-y-1 py-5 border-b border-border-soft items-baseline">
                   <div className="text-body text-ivory font-semibold">{it.label}</div>
-                  <p className="col-span-2 md:col-span-1 text-small text-ivory/70 leading-relaxed">{it.body}</p>
+                  <p className="text-small text-ivory/70 leading-relaxed">{it.body}</p>
                 </div>
               </Reveal>
             ))}
@@ -133,13 +132,10 @@ export default function NosotrosPage() {
         </div>
       </SectionWrapper>
 
-      {/* ─── Equipo · PROVISIONAL ─── */}
+      {/* ─── Equipo ─── */}
       <SectionWrapper tone="dark" spacing="lg" className="border-t border-border-soft">
         <Reveal>
-          <div className="flex items-center gap-3 flex-wrap">
-            <Badge tone="neutral">{nosotros.equipo.eyebrow}</Badge>
-            <Provisional />
-          </div>
+          <Badge tone="neutral">{nosotros.equipo.eyebrow}</Badge>
         </Reveal>
         <Reveal delay={80}>
           <h2 className="mt-6 text-h1 text-ivory font-bold max-w-[780px]">{nosotros.equipo.headline}</h2>
@@ -147,28 +143,54 @@ export default function NosotrosPage() {
         <Reveal delay={160}>
           <p className="mt-6 text-body-l text-ivory/85 max-w-[760px]">{nosotros.equipo.body}</p>
         </Reveal>
-        <Reveal delay={240} className="mt-6 max-w-[760px]">
-          <p className="text-small text-ivory/55 italic">{nosotros.equipo.nota}</p>
-        </Reveal>
+
+        <div className="mt-12 grid sm:grid-cols-3 gap-6">
+          {nosotros.equipo.miembros.map((m, i) => (
+            <Reveal key={m.nombre} delay={i * 120}>
+              <div className="rounded-card border border-border-soft bg-surface overflow-hidden h-full flex flex-col">
+                <div className="aspect-[3/4] w-full overflow-hidden bg-obsidian">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={m.foto}
+                    alt={m.nombre}
+                    className="w-full h-full object-cover"
+                    style={{ objectPosition: m.position, transform: `scale(${m.scale})`, transformOrigin: m.origin }}
+                  />
+                </div>
+                <div className="p-5 flex-1 flex flex-col">
+                  <div className="font-serif text-[18px] text-ivory leading-tight">{m.nombre}</div>
+                  <div className="mt-1.5 text-caption uppercase tracking-[0.16em] bg-gold-gradient bg-clip-text text-transparent font-medium">
+                    {m.rol}
+                  </div>
+                  <p className="mt-3 text-small text-ivory/70 leading-relaxed">{m.bio}</p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </SectionWrapper>
 
-      {/* ─── Historia · PROVISIONAL ─── */}
+      {/* ─── Historia ─── */}
       <SectionWrapper tone="dark" spacing="lg" className="border-t border-border-soft">
         <Reveal>
-          <div className="flex items-center gap-3 flex-wrap">
-            <Badge tone="neutral">{nosotros.historia.eyebrow}</Badge>
-            <Provisional />
-          </div>
+          <Badge tone="neutral">{nosotros.historia.eyebrow}</Badge>
         </Reveal>
         <Reveal delay={80}>
-          <h2 className="mt-6 text-h1 text-ivory font-bold max-w-[780px]">{nosotros.historia.headline}</h2>
+          <h2 className="mt-6 text-h1 text-ivory font-bold max-w-[820px]">{nosotros.historia.headline}</h2>
         </Reveal>
-        <Reveal delay={160}>
-          <p className="mt-6 text-body-l text-ivory/85 max-w-[760px]">{nosotros.historia.body}</p>
-        </Reveal>
-        <Reveal delay={240} className="mt-6 max-w-[760px]">
-          <p className="text-small text-ivory/55 italic">{nosotros.historia.nota}</p>
-        </Reveal>
+        <div className="mt-8 max-w-[760px] space-y-6">
+          {nosotros.historia.parrafos.map((p, i) => (
+            <Reveal key={i} delay={120 + i * 50}>
+              {p.destacar ? (
+                <p className="font-serif text-[22px] md:text-[24px] leading-snug text-ivory border-l-2 border-gold pl-5">
+                  {p.texto}
+                </p>
+              ) : (
+                <p className="text-body-l text-ivory/80 leading-relaxed">{p.texto}</p>
+              )}
+            </Reveal>
+          ))}
+        </div>
       </SectionWrapper>
     </>
   );

@@ -38,10 +38,10 @@ export function Header() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-30 backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
+        "sticky top-0 z-30 backdrop-blur-md transition-[background-color,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
         scrolled
-          ? "bg-obsidian/95 border-b border-border-soft shadow-card"
-          : "bg-obsidian/60 border-b border-transparent"
+          ? "bg-obsidian/95 shadow-card"
+          : "bg-obsidian/60"
       )}
     >
       <Container>
@@ -76,6 +76,8 @@ export function Header() {
           <MobileNav />
         </div>
       </Container>
+      {/* Hairline dorada — delimita el header y marca el cambio de sección hacia el contenido */}
+      <div className="h-px w-full bg-gradient-to-r from-transparent via-gold/50 to-transparent" />
     </header>
   );
 }

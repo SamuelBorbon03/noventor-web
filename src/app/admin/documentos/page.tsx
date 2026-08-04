@@ -39,6 +39,13 @@ export default function AdminDocumentosPage() {
 
   const totalSize = useMemo(() => institutionalDocs.reduce((s, d) => s + d.sizeKb, 0), []);
 
+  const lastUpdated = useMemo(() => {
+    if (institutionalDocs.length === 0) return null;
+    return institutionalDocs.reduce((latest, d) => (d.updatedAt > latest ? d.updatedAt : latest), institutionalDocs[0].updatedAt);
+  }, []);
+
+  const isEmpty = institutionalDocs.length === 0;
+
   return (
     <AdminShell title="Documentos">
       <div className="max-w-[1100px] space-y-6">
@@ -55,8 +62,8 @@ export default function AdminDocumentosPage() {
         {/* Resumen */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <ResumeCard label="Documentos totales" value={`${institutionalDocs.length}`} hint="Brand · producto · legal · ops" />
-          <ResumeCard label="Espacio ocupado" value={formatSize(totalSize)} hint="Estimado local" />
-          <ResumeCard label="Última actualización" value="23 abr 2026" hint="Funcionamiento web v1.0" />
+          <ResumeCard label="Espacio ocupado" value={isEmpty ? "0 KB" : formatSize(totalSize)} hint="Estimado local" />
+          <ResumeCard label="Última actualización" value={lastUpdated ? formatDate(lastUpdated) : "Sin datos"} hint={lastUpdated ? "Documento más reciente" : "Aún no hay documentos"} />
         </div>
 
         {/* Filtros por categoría */}
@@ -85,7 +92,7 @@ export default function AdminDocumentosPage() {
         <div className="rounded-card border border-border-soft bg-surface-elevated/50 overflow-hidden">
           <div className="h-[1px] bg-gradient-to-r from-transparent via-gold/30 to-transparent" />
           <div className="overflow-x-auto">
-            <table className="w-full text-small">
+            <table className="w-full min-w-[720px] text-small">
               <thead>
                 <tr className="text-[10px] uppercase tracking-[0.18em] text-ivory/40">
                   <th className="text-left font-semibold px-4 py-3">Documento</th>
@@ -97,6 +104,39 @@ export default function AdminDocumentosPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-border-soft/50">
+                {filtered.length === 0 && (
+                  <tr>
+                    <td colSpan={6} className="px-4 py-16">
+                      <div className="flex flex-col items-center justify-center text-center">
+                        <svg
+                          width="40"
+                          height="40"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.25"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="text-gold/55 mb-4"
+                          aria-hidden="true"
+                        >
+                          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                          <path d="M14 2v6h6" />
+                        </svg>
+                        <p className="text-body text-ivory/70 font-medium">
+                          {institutionalDocs.length === 0
+                            ? "Aún no hay documentos cargados."
+                            : "No hay documentos en esta categoría."}
+                        </p>
+                        <p className="mt-1.5 text-caption text-ivory/45 max-w-[340px] leading-relaxed">
+                          {institutionalDocs.length === 0
+                            ? "Aparecerán aquí cuando subas el primero."
+                            : "Prueba con otra categoría o selecciona «Todos»."}
+                        </p>
+                      </div>
+                    </td>
+                  </tr>
+                )}
                 {filtered.map((d) => (
                   <tr key={d.id} className="hover:bg-surface-elevated/40 transition-colors">
                     <td className="px-4 py-3">

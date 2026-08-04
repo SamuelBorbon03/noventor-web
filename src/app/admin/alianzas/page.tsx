@@ -72,6 +72,35 @@ export default function AdminAlianzasPage() {
           />
         </div>
 
+        {/* Estado vacío — sin contactos estratégicos */}
+        {strategicContacts.length === 0 && (
+          <div className="rounded-card border border-border-soft bg-surface-elevated/30 px-6 py-16 flex flex-col items-center text-center">
+            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-gold/25 bg-gold/5">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="text-gold"
+                aria-hidden="true"
+              >
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <h3 className="text-h3 font-bold text-ivory">Aún no hay contactos estratégicos</h3>
+            <p className="mt-2 max-w-[420px] text-small text-ivory/55 leading-relaxed">
+              Aparecerán aquí, organizados por etapa del pipeline, cuando registres el primero.
+            </p>
+          </div>
+        )}
+
         {/* Pipeline por etapa */}
         {grouped.map(({ stage, items }) =>
           items.length === 0 ? null : (

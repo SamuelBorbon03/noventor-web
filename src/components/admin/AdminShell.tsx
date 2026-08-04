@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { loadAdminSession, clearAdminSession, type AdminSession } from "@/lib/admin-auth";
+import { useAdminProfile } from "./AdminSessionProvider";
 import { AdminSidebar } from "./AdminSidebar";
+import { AdminMobileNav } from "./AdminMobileNav";
 import { AdminHeader } from "./AdminHeader";
 
 interface AdminShellProps {
@@ -14,31 +15,22 @@ interface AdminShellProps {
 /**
  * AdminShell — wrapper de todas las páginas protegidas del /admin.
  *
- * - Verifica sesión mock en localStorage; si no hay, redirige a /admin/login.
- * - Renderiza sidebar + header + área de contenido.
- * - Evita flash de contenido pre-hidratación con un loader.
+ * El acceso ya lo garantiza el middleware (sin sesión válida no se llega aquí),
+ * y el perfil llega resuelto desde el servidor vía AdminSessionProvider. El
+ * logout borra la cookie httpOnly llamando al endpoint del servidor.
  */
 export function AdminShell({ title, children }: AdminShellProps) {
   const router = useRouter();
-  const [session, setSession] = useState<AdminSession | null>(null);
-  const [hydrated, setHydrated] = useState(false);
+  const profile = useAdminProfile();
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
-  useEffect(() => {
-    const s = loadAdminSession();
-    if (!s) {
-      router.replace("/admin/login");
-      return;
-    }
-    setSession(s);
-    setHydrated(true);
-  }, [router]);
-
-  const handleLogout = () => {
-    clearAdminSession();
+  const handleLogout = async () => {
+    await fetch("/api/admin/logout", { method: "POST" });
     router.replace("/admin/login");
+    router.refresh();
   };
 
-  if (!hydrated || !session) {
+  if (!profile) {
     return (
       <div className="min-h-screen bg-obsidian flex items-center justify-center">
         <div className="flex items-center gap-3 text-ivory/50 text-small">
@@ -55,11 +47,15 @@ export function AdminShell({ title, children }: AdminShellProps) {
   return (
     <div className="min-h-screen bg-obsidian flex">
       <AdminSidebar />
+      <AdminMobileNav open={mobileNavOpen} onClose={() => setMobileNavOpen(false)} />
       <div className="flex-1 min-w-0 flex flex-col">
-        <AdminHeader profile={session.profile} onLogout={handleLogout} title={title} />
-        <main className="flex-1 px-6 lg:px-10 py-8 lg:py-10">
-          {children}
-        </main>
+        <AdminHeader
+          profile={profile}
+          onLogout={handleLogout}
+          title={title}
+          onMenuClick={() => setMobileNavOpen(true)}
+        />
+        <main className="flex-1 px-4 sm:px-6 lg:px-10 py-8 lg:py-10">{children}</main>
       </div>
     </div>
   );

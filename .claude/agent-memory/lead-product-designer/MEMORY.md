@@ -6,3 +6,6 @@
 - [Sprint B-1 specs 2026-04-27](sprint_b1_specs_2026-04-27.md) — 7 specs entregadas a Frontend, decisiones clave: cierre home (3 opciones), watermark Provisional, rechazo migrar Wordmark a PNG, mapeos emoji/unicode → Lucide
 - [Auditoría propuestas 2026-04-27 post-Sprint B](audit_propuestas_2026-04-27.md) — 2da auditoría: 3 bugs críticos (nav /producto, headline duplicado, /contacto Noventor) + 4 paquetes A-D + 10 decisiones Samuel; problema sistémico creció post Sprint B
 - [Sprint B-2 specs 2026-04-27](sprint_b2_specs_2026-04-27.md) — 12 paquetes literales Aulentra-only (A1-A7 + B1-B7 + watermark + material recuperable); ~14-19h; ordenados por prioridad
+- [Atmósfera Horizon spec 2026-04-27](atmosphere_horizon_spec.md) — 3 capas (halos + noise + líneas) Stripe/Linear-grade para Aulentra; tokens, API SectionWrapper.halo + HorizonDivider, performance cero impacto LCP
+- [Auditoría atmosférica 2026-04-27](audit_atmosphere_2026-04-27.md) — mapa de 7 páginas, halos locales preexistentes a respetar (4), cadencia max-3 por scroll, fade hero spec, refinamientos puntuales
+- [Atmósfera perfeccionamiento 2026-04-28](atmosphere_perfeccionamiento_2026-04-28.md) — 5 vectores adicionales (V1 bg-deep gradient, V2 horizon halo ext, V3 numerales, V4 cyan interaction, V5 hero echo); recomendación V1+V2+V3+V4 obligatorio, V5 opcional

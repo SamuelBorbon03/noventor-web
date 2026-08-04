@@ -1,13 +1,12 @@
 /**
- * admin-auth — sesión mock del panel /admin de Noventor.
+ * admin-auth — perfiles e identidad del panel /admin de Noventor.
  *
- * Solo 2 fundadores pueden ingresar. Todo vive en localStorage mientras no
- * tengamos backend; cambiar `ADMIN_BACKEND_ENABLED` a `true` cuando se
- * cablee Supabase/Auth.js para sustituir `loadSession` / `saveSession` por
- * llamadas reales.
+ * IMPORTANTE: aquí NO viven contraseñas. La autenticación real ocurre en el
+ * servidor (ver `admin-password.ts` + `/api/admin/login`) y la sesión viaja
+ * como cookie httpOnly firmada (ver `admin-session.ts`). Esta lista solo
+ * contiene datos de identidad NO secretos (nombre, rol, avatar) que la UI usa
+ * para saludar al fundador y pintar su avatar.
  */
-
-export const ADMIN_BACKEND_ENABLED = false;
 
 export interface AdminProfile {
   email: string;
@@ -15,40 +14,38 @@ export interface AdminProfile {
   firstName: string;
   initials: string;
   role: string;
-  /** degradado identificador del avatar — distinto por fundador */
   avatarGradient: "gold-warm" | "gold-cool";
 }
 
-export interface AdminSession {
-  profile: AdminProfile;
-  loggedInAt: string;
-}
-
-const SESSION_KEY = "noventor.admin.session";
-
-/** Password mock común — se reemplaza cuando se habilite backend real. */
-export const ADMIN_MOCK_PASSWORD = "noventor2026";
-
 /**
- * Whitelist de fundadores con acceso al panel. Estos dos emails son la
- * fuente de verdad; cualquier otro email rebota en login con error.
+ * Las tres cuentas con acceso al panel. Los emails son la fuente de verdad
+ * para la identificación; la contraseña de cada cuenta se valida en el servidor
+ * contra su hash guardado en variables de entorno.
  */
 export const ADMIN_PROFILES: AdminProfile[] = [
   {
-    email: "miguel@noventor.com",
-    name: "Miguel García",
+    email: "miguelhiguera@noventor.co",
+    name: "Miguel Higuera Duque",
     firstName: "Miguel",
-    initials: "MG",
-    role: "Co-fundador",
+    initials: "MH",
+    role: "CEO",
     avatarGradient: "gold-warm",
   },
   {
-    email: "samuel@noventor.com",
-    name: "Samuel Borbón",
+    email: "samuelborbon@noventor.co",
+    name: "Samuel Muñoz Borbón",
     firstName: "Samuel",
     initials: "SB",
-    role: "Co-fundador",
+    role: "CPO",
     avatarGradient: "gold-cool",
+  },
+  {
+    email: "ingridmunoz@noventor.co",
+    name: "Ingrid Muñoz Rubio",
+    firstName: "Ingrid",
+    initials: "IM",
+    role: "COO",
+    avatarGradient: "gold-warm",
   },
 ];
 
@@ -61,6 +58,12 @@ export type IdentifyResult =
   | { ok: true; profile: AdminProfile }
   | { ok: false; reason: "invalid" | "unauthorized" };
 
+/**
+ * Identificación del Paso 1 del login. Es solo UX (muestra el avatar y el
+ * saludo personalizado); NO otorga acceso. El acceso lo decide el servidor en
+ * el Paso 2 al validar la contraseña. Por eso es seguro que esta lista viva en
+ * el cliente: no contiene ningún secreto.
+ */
 export function identifyAdmin(email: string): IdentifyResult {
   const trimmed = email.trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
@@ -69,55 +72,4 @@ export function identifyAdmin(email: string): IdentifyResult {
   const profile = findAdminProfile(trimmed);
   if (!profile) return { ok: false, reason: "unauthorized" };
   return { ok: true, profile };
-}
-
-export type AuthenticateResult =
-  | { ok: true; session: AdminSession }
-  | { ok: false; reason: "bad_password" };
-
-export function authenticateAdmin(profile: AdminProfile, password: string): AuthenticateResult {
-  if (password !== ADMIN_MOCK_PASSWORD) {
-    return { ok: false, reason: "bad_password" };
-  }
-  return {
-    ok: true,
-    session: {
-      profile,
-      loggedInAt: new Date().toISOString(),
-    },
-  };
-}
-
-export function saveAdminSession(session: AdminSession): void {
-  if (typeof window === "undefined") return;
-  try {
-    window.localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-  } catch {
-    // noop
-  }
-}
-
-export function loadAdminSession(): AdminSession | null {
-  if (typeof window === "undefined") return null;
-  try {
-    const raw = window.localStorage.getItem(SESSION_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as AdminSession;
-    if (!parsed?.profile?.email || !findAdminProfile(parsed.profile.email)) {
-      window.localStorage.removeItem(SESSION_KEY);
-      return null;
-    }
-    return parsed;
-  } catch {
-    return null;
-  }
-}
-
-export function clearAdminSession(): void {
-  if (typeof window === "undefined") return;
-  try {
-    window.localStorage.removeItem(SESSION_KEY);
-  } catch {
-    // noop
-  }
 }
