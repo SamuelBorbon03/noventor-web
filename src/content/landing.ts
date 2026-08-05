@@ -59,6 +59,16 @@ export const landing = {
     link: { label: "Ver todas las herramientas", href: "/herramientas" },
   },
 
+  // Puente hacia /capacidades. Resuelve el vacío del visitante cuyo sector
+  // todavía no tiene una herramienta del ecosistema.
+  capacidades: {
+    eyebrow: "Capacidades",
+    headline: "Cuando el problema todavía no tiene herramienta.",
+    body: "Las herramientas resuelven el problema de un sector. Las capacidades resuelven el problema de una organización.",
+    verbos: ["Comprender", "Diseñar", "Automatizar", "Conectar", "Desarrollar"],
+    link: { label: "Ver capacidades", href: "/capacidades" },
+  },
+
   porQue: {
     eyebrow: "Por qué Noventor",
     headline: "Tres principios. Sin excepciones.",

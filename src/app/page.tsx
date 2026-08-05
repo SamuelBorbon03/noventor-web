@@ -124,6 +124,36 @@ export default function HomePage() {
         </div>
       </SectionWrapper>
 
+      {/* ══════════════════ 02-bis · PUENTE A CAPACIDADES ══════════════════
+          Va justo aquí a propósito: el bloque anterior termina en dos tarjetas
+          «En investigación», que era el único punto del sitio donde un visitante
+          de un sector sin herramienta se quedaba sin acción posible. Este puente
+          convierte ese punto muerto en la entrada a /capacidades. Sin tarjetas,
+          máximo una pantalla. */}
+      <SectionWrapper tone="dark" spacing="lg" className="border-t border-border-soft">
+        <div className="grid gap-10 md:grid-cols-[1fr_auto] md:items-end">
+          <div className="max-w-[680px]">
+            <Reveal><Badge tone="neutral">{landing.capacidades.eyebrow}</Badge></Reveal>
+            <Reveal delay={80}>
+              <h2 className="mt-6 text-h1 font-bold text-ivory">{landing.capacidades.headline}</h2>
+            </Reveal>
+            <Reveal delay={160}>
+              <p className="mt-5 text-body-l leading-relaxed text-ivory/70">{landing.capacidades.body}</p>
+            </Reveal>
+            <Reveal delay={220} className="mt-8 flex flex-wrap gap-x-5 gap-y-2">
+              {landing.capacidades.verbos.map((v) => (
+                <span key={v} className="text-caption uppercase tracking-[0.22em] text-gold/70">{v}</span>
+              ))}
+            </Reveal>
+          </div>
+          <Reveal delay={280}>
+            <Button href={landing.capacidades.link.href} variant="link">
+              {landing.capacidades.link.label}
+            </Button>
+          </Reveal>
+        </div>
+      </SectionWrapper>
+
       {/* ══════════════════ 03 · POR QUÉ NOVENTOR ══════════════════ */}
       <SectionWrapper tone="dark" spacing="lg" className="border-t border-border-soft">
         <Reveal><Badge tone="gold">{landing.porQue.eyebrow}</Badge></Reveal>

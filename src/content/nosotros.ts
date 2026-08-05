@@ -52,17 +52,19 @@ export const nosotros = {
   // — Qué es Noventor / qué no es (de 01-context/base-conceptual.md)
   identidad: {
     eyebrow: "Quiénes somos",
-    headline: "Noventor no es una agencia, ni una consultora, ni una software factory.",
+    // Matizado 2026-08-04: de negar la categoría a describir cómo NO se trabaja.
+    // La negación categórica entraba en contradicción visible con /capacidades.
+    headline: "Noventor no trabaja como una agencia, ni como una consultora, ni como una software factory.",
     quees:
       "Noventor es una empresa de progreso empresarial que utiliza investigación, innovación y tecnología como instrumentos para resolver problemáticas reales en sectores que necesitan transformación.",
     queNoEs: [
       {
         label: "Una software factory",
-        body: "No construye lo que otros piden. Construye lo que su investigación identifica como necesario.",
+        body: "No construye lo que le piden sin entender por qué. Construye lo que el diagnóstico demuestra que hace falta.",
       },
       {
         label: "Una consultora",
-        body: "No entrega diagnósticos para que otros ejecuten. Noventor ejecuta.",
+        body: "No entrega diagnósticos para que otros ejecuten. Noventor diagnostica y también ejecuta.",
       },
       {
         label: "Una startup",
