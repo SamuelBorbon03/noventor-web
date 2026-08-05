@@ -51,9 +51,13 @@ function Folio({ n, className }: { n: string; className?: string }) {
  * Lema por encima, nombre técnico debajo y más pequeño. NUNCA al revés:
  * invertir esta jerarquía convierte la página en el catálogo de servicios
  * que la sección existe para no ser.
+ *
+ * Tipografía Inter (2026-08-05): el sitio usa Inter para todos sus títulos.
+ * Alinear /capacidades con esa voz elimina la sensación de sección "pegada"
+ * y refuerza que pertenece al mismo sitio.
  */
 function Lema({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <h2 className={`font-serif leading-[1.15] tracking-[-0.01em] text-ivory ${className ?? ""}`}>{children}</h2>;
+  return <h2 className={`leading-[1.15] tracking-[-0.01em] text-ivory ${className ?? ""}`}>{children}</h2>;
 }
 
 function Tecnico({ children }: { children: React.ReactNode }) {
@@ -102,29 +106,32 @@ export default function CapacidadesPage() {
         <Reveal delay={160}>
           <p className="mt-6 max-w-[680px] text-body-l leading-relaxed text-ivory/75">{capacidades.hero.subtitle}</p>
         </Reveal>
-        <Reveal delay={240} className="mt-11 h-px w-28 bg-gold-gradient" />
-        <Reveal delay={300}>
+        <Reveal delay={240} className="mt-12 h-px w-28 bg-gold-gradient" />
+        <Reveal delay={300} className="mt-7">
           <p className="text-caption uppercase tracking-[0.28em] text-ivory/35">{capacidades.hero.registro}</p>
         </Reveal>
       </SectionWrapper>
 
       {/* ═══ SUMARIO ═══ Aquí un directivo obtiene la respuesta completa en una
-          sola pantalla, sin haber hecho scroll. */}
-      <SectionWrapper tone="dark" spacing="lg" className="border-t border-border-soft">
+          sola pantalla, sin haber hecho scroll.
+          Las líneas divisorias sangran más allá del texto (−mx/px) para que no
+          terminen justo donde acaban las letras — evita el efecto de margen
+          apretado. `overflow-hidden` recorta el sangrado. */}
+      <SectionWrapper tone="dark" spacing="lg" className="overflow-hidden border-t border-border-soft">
         <Reveal>
           <div className="border-b border-border pb-3.5 text-caption uppercase tracking-[0.26em] text-ivory/35">
             {capacidades.sumario.eyebrow}
           </div>
         </Reveal>
-        <div className="mt-10 border-t border-border">
+        <div className="mt-10">
           {C.map((c, i) => (
             <Reveal key={c.id} delay={i * 60}>
               <Link
                 href={`#${c.id}`}
-                className="group grid grid-cols-[46px_1fr] items-baseline gap-x-6 gap-y-1 border-b border-border py-6 transition-colors hover:bg-gold/[0.03] md:grid-cols-[60px_1fr_340px]"
+                className="group -mx-6 grid grid-cols-[46px_1fr] items-baseline gap-x-6 gap-y-1 border-t border-border px-6 py-6 transition-colors hover:bg-gold/[0.03] md:grid-cols-[60px_1fr_340px] md:-mx-10 md:px-10 lg:-mx-16 lg:px-16"
               >
                 <Folio n={c.n} className="text-small" />
-                <span className="font-serif text-h3 leading-tight text-ivory transition-colors group-hover:text-white">
+                <span className="text-h3 font-semibold leading-tight text-ivory transition-colors group-hover:text-white">
                   {c.lema}
                 </span>
                 <span className="col-span-2 text-caption uppercase tracking-[0.2em] text-ivory/40 md:col-span-1 md:text-right">
@@ -133,6 +140,7 @@ export default function CapacidadesPage() {
               </Link>
             </Reveal>
           ))}
+          <div className="-mx-6 border-t border-border md:-mx-10 lg:-mx-16" />
         </div>
       </SectionWrapper>
 
@@ -159,19 +167,20 @@ export default function CapacidadesPage() {
         </Reveal>
       </SectionWrapper>
 
-      {/* ═══ 01 · COMPRENDER ═══ medida ancha · folio 180px en columna propia
-          · lista en texto corrido · eje de lectura ← → */}
-      <SectionWrapper id={C[0].id} tone="dark" spacing="xl" className="border-t border-border-soft scroll-mt-24">
-        <div className="grid gap-14 md:grid-cols-[260px_1fr]">
-          <Reveal className="hidden md:block">
-            <Folio n={C[0].n} className="text-[180px]" />
+      {/* ═══ 01 · COMPRENDER ═══ toma la composición centrada de la 03 (a
+          petición del cliente): cornisa centrada, numeral grande en oro visible
+          en el margen, cuerpo y figura centrados. Idéntica a la 03. */}
+      <SectionWrapper id={C[0].id} tone="dark" spacing="xl" className="relative overflow-hidden border-t border-border-soft scroll-mt-24">
+        <div className="relative text-center">
+          <div aria-hidden="true" className="pointer-events-none absolute right-0 top-14 hidden select-none md:block">
+            <Folio n={C[0].n} className="text-[clamp(120px,15vw,190px)]" />
+          </div>
+          <Reveal>
+            <Cornisa n={C[0].n} tecnico={C[0].tecnico} centrado />
           </Reveal>
-          <div className="max-w-[760px]">
-            <Reveal>
-              <Cornisa n={C[0].n} tecnico={C[0].tecnico} />
-            </Reveal>
+          <div className="mx-auto max-w-[680px]">
             <Reveal delay={80} className="mt-11">
-              <Lema className="text-h1 font-bold">{C[0].lema}</Lema>
+              <Lema className="text-h2 font-semibold">{C[0].lema}</Lema>
               <Tecnico>{C[0].tecnico}</Tecnico>
             </Reveal>
             <Reveal delay={160}>
@@ -182,14 +191,13 @@ export default function CapacidadesPage() {
               <p className="text-small leading-[2] text-ivory/70">{C[0].items.join(" · ")}</p>
             </Reveal>
             <Reveal delay={300}>
-              <Figura region={0} pie={C[0].figura} className="mt-12 w-[200px]" />
+              <Figura region={0} pie={C[0].figura} className="mx-auto mt-12 w-[250px] text-left" />
             </Reveal>
           </div>
         </div>
       </SectionWrapper>
 
-      {/* ═══ 02 · DISEÑAR ═══ la medida más estrecha · sangrado de 360px
-          · índice numerado · eje invertido → ← */}
+      {/* ═══ 02 · DISEÑAR ═══ medida estrecha · sangrado 360px · índice numerado */}
       <SectionWrapper id={C[1].id} tone="dark" spacing="xl" className="border-t border-border-soft scroll-mt-24">
         <div className="grid md:grid-cols-[360px_1fr]">
           <Reveal delay={200} className="hidden md:block md:pt-32">
@@ -230,16 +238,13 @@ export default function CapacidadesPage() {
         </div>
       </SectionWrapper>
 
-      {/* ═══ 03 · AUTOMATIZAR ═══ el único simétrico · folio en filigrana al 4%
-          · lista en una línea centrada · eje radial */}
-      <SectionWrapper
-        id={C[2].id}
-        tone="dark"
-        spacing="xl"
-        className="relative overflow-hidden border-t border-border-soft scroll-mt-24"
-      >
-        <Folio n={C[2].n} className="pointer-events-none absolute right-10 top-8 text-[220px] opacity-[0.04] md:text-[320px]" />
+      {/* ═══ 03 · AUTOMATIZAR ═══ simétrico · numeral grande EN ORO VISIBLE
+          (antes filigrana al 4%, a petición del cliente) · lista centrada */}
+      <SectionWrapper id={C[2].id} tone="dark" spacing="xl" className="relative overflow-hidden border-t border-border-soft scroll-mt-24">
         <div className="relative text-center">
+          <div aria-hidden="true" className="pointer-events-none absolute right-0 top-14 hidden select-none md:block">
+            <Folio n={C[2].n} className="text-[clamp(120px,15vw,190px)]" />
+          </div>
           <Reveal>
             <Cornisa n={C[2].n} tecnico={C[2].tecnico} centrado />
           </Reveal>
@@ -262,8 +267,7 @@ export default function CapacidadesPage() {
         </div>
       </SectionWrapper>
 
-      {/* ═══ 04 · CONECTAR ═══ el punto más bajo del arco · lema h3
-          · sublista a dos columnas · eje convergente */}
+      {/* ═══ 04 · CONECTAR ═══ lema h3 · sublista a dos columnas · convergente */}
       <SectionWrapper id={C[3].id} tone="dark" spacing="xl" className="border-t border-border-soft scroll-mt-24">
         <Reveal>
           <Cornisa n={C[3].n} tecnico={C[3].tecnico} />
@@ -295,14 +299,8 @@ export default function CapacidadesPage() {
         </div>
       </SectionWrapper>
 
-      {/* ═══ 05 · DESARROLLAR ═══ cierra a la altura a la que abrió el documento
-          · folio recortado por el borde superior · lista en escalera · eje ascendente */}
-      <SectionWrapper
-        id={C[4].id}
-        tone="dark"
-        spacing="xl"
-        className="relative overflow-hidden border-t border-border-soft scroll-mt-24"
-      >
+      {/* ═══ 05 · DESARROLLAR ═══ folio recortado por el borde superior · escalera */}
+      <SectionWrapper id={C[4].id} tone="dark" spacing="xl" className="relative overflow-hidden border-t border-border-soft scroll-mt-24">
         <Folio n={C[4].n} className="pointer-events-none absolute -top-9 left-12 text-[120px]" />
         <div className="grid items-start gap-14 pt-16 lg:grid-cols-[1fr_240px]">
           <div className="max-w-[720px]">
@@ -371,7 +369,7 @@ export default function CapacidadesPage() {
               <Cuerpo parrafos={capacidades.cierre.cuerpo} />
             </Reveal>
             <Reveal delay={220}>
-              <p className="mt-9 font-serif text-body-l italic leading-relaxed text-ivory/85">
+              <p className="mt-9 text-body-l font-medium leading-relaxed text-ivory/85">
                 {capacidades.cierre.remate}
               </p>
             </Reveal>
